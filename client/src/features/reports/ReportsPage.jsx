@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CalendarCheck, ClipboardList, Download, FileBarChart, GraduationCap, Users, Wallet } from "lucide-react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
+import { SelectControl } from "../../components/ui/SelectControl.jsx";
 import { EmptyRecords, Field, PageHeading, RecordsError } from "../../components/ui/Records.jsx";
 import { Button, Card } from "../../components/ui/primitives.jsx";
 import { cn } from "../../lib/cn.js";
@@ -116,16 +117,16 @@ export default function ReportsPage() {
                     placeholder="Name or enrollment number" />
                 )}</Field>
                 <Field label="Student filter">{(props) => (
-                  <select {...props} value={student} onChange={(event) => setStudent(event.target.value)}>
+                  <SelectControl {...props} value={student} onValueChange={(value) => setStudent(value)}>
                     <option value="">All accessible students</option>
                     {student && !rows.some((row) => recordId(row) === student) && <option value={student}>Selected student</option>}
                     {rows.map((row) => <option key={recordId(row)} value={recordId(row)}>{row.user?.name ?? row.enrollmentNo} · {row.enrollmentNo}</option>)}
-                  </select>
+                  </SelectControl>
                 )}</Field>
               </>
             )}
             <Field label="Format">{(props) => (
-              <select {...props} value={format} onChange={(event) => setFormat(event.target.value)}><option value="csv">CSV spreadsheet</option><option value="pdf">Printable PDF</option></select>
+              <SelectControl {...props} value={format} onValueChange={(value) => setFormat(value)}><option value="csv">CSV spreadsheet</option><option value="pdf">Printable PDF</option></SelectControl>
             )}</Field>
             {dateRange && (
               <>

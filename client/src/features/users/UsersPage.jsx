@@ -5,6 +5,7 @@ import { UserPlus } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
+import { FormSelect, SelectControl } from "../../components/ui/SelectControl.jsx";
 import { Badge, EmptyRecords, Field, Modal, PageHeading, RecordsError, RecordsLoading } from "../../components/ui/Records.jsx";
 import { Avatar, Button, Card } from "../../components/ui/primitives.jsx";
 import { errorText, readAll, recordId, write } from "../../lib/records.js";
@@ -20,7 +21,7 @@ const account = z.object({
 
 function NewAccount({ close }) {
   const cache = useQueryClient();
-  const { register, handleSubmit, setError, formState: { errors } } = useForm({
+  const { register, control, handleSubmit, setError, formState: { errors } } = useForm({
     resolver: zodResolver(account),
     defaultValues: { name: "", email: "", password: "", role: "faculty" }
   });
@@ -36,7 +37,7 @@ function NewAccount({ close }) {
         {[["name", "Full name", "text"], ["email", "Email", "email"], ["password", "Initial password", "password"]].map(([id, label, type]) => (
           <Field label={label} error={errors[id]?.message} key={id}>{(props) => <input {...props} {...register(id)} type={type} autoComplete={type === "password" ? "new-password" : "off"} />}</Field>
         ))}
-        <Field label="Role" error={errors.role?.message}>{(props) => <select {...props} {...register("role")}>{roles.map((role) => <option key={role} value={role}>{role[0].toUpperCase() + role.slice(1)}</option>)}</select>}</Field>
+        <Field label="Role" error={errors.role?.message}>{(props) => <FormSelect {...props} control={control} name={"role"}>{roles.map((role) => <option key={role} value={role}>{role[0].toUpperCase() + role.slice(1)}</option>)}</FormSelect>}</Field>
         {errors.root && <p role="alert" className="login-error text-sm">{errors.root.message}</p>}
         <Button variant="primary" type="submit" disabled={create.isPending}>{create.isPending ? "Creating…" : "Create account"}</Button>
       </form>
@@ -73,7 +74,7 @@ export default function UsersPage() {
       </PageHeading>
       <Card className="grid gap-3 p-4 sm:grid-cols-2">
         <Field label="Search accounts">{(props) => <input {...props} value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Name or email" />}</Field>
-        <Field label="Role">{(props) => <select {...props} value={role} onChange={(event) => { setRole(event.target.value); setPage(1); }}><option value="">All roles</option>{roles.map((item) => <option key={item} value={item}>{item[0].toUpperCase() + item.slice(1)}</option>)}</select>}</Field>
+        <Field label="Role">{(props) => <SelectControl {...props} value={role} onValueChange={(value) => { setRole(value); setPage(1); }}><option value="">All roles</option>{roles.map((item) => <option key={item} value={item}>{item[0].toUpperCase() + item.slice(1)}</option>)}</SelectControl>}</Field>
       </Card>
       {query.isPending ? <RecordsLoading label="Loading accounts" /> : query.isError ? <RecordsError error={query.error} retry={() => query.refetch()} /> : !records.length ? <EmptyRecords>No accounts match the filters.</EmptyRecords> : (
         <Card className="divide-y divide-border px-3 sm:px-5">

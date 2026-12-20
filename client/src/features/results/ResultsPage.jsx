@@ -3,7 +3,8 @@ import * as Tabs from "@radix-ui/react-tabs";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, GraduationCap, Save, Sheet } from "lucide-react";
 import { toast } from "sonner";
-import { Badge, EmptyRecords, Field, inputClass, PageHeading, RecordsError, RecordsLoading } from "../../components/ui/Records.jsx";
+import { SelectControl } from "../../components/ui/SelectControl.jsx";
+import { Badge, EmptyRecords, Field, inputClass, PageHeading, RecordsError, RecordsLoading, tabsListClass, tabsTriggerClass } from "../../components/ui/Records.jsx";
 import { Avatar, Button, Card } from "../../components/ui/primitives.jsx";
 import { cn } from "../../lib/cn.js";
 import { errorText, read, readAll, recordId, write } from "../../lib/records.js";
@@ -34,14 +35,14 @@ function StudentPicker({ user, student, setStudent }) {
         <input {...props} value={search} onChange={(event) => setSearch(event.target.value)} maxLength={80} placeholder="Name or enrollment number" />
       )}</Field>
       <Field label="Student">{(props) => (
-        <select {...props} value={student?.id ?? ""} onChange={(event) => {
-          const row = rows.find((item) => recordId(item) === event.target.value);
+        <SelectControl {...props} value={student?.id ?? ""} onValueChange={(value) => {
+          const row = rows.find((item) => recordId(item) === value);
           setStudent(row ? { id: recordId(row), label: row.user?.name ?? row.enrollmentNo } : null);
         }}>
           <option value="">All students</option>
           {student && !rows.some((row) => recordId(row) === student.id) && <option value={student.id}>{student.label}</option>}
           {rows.map((row) => <option key={recordId(row)} value={recordId(row)}>{row.user?.name ?? row.enrollmentNo} · {row.enrollmentNo}</option>)}
-        </select>
+        </SelectControl>
       )}</Field>
       {options.isError && <RecordsError error={options.error} retry={() => options.refetch()} />}
     </>
@@ -88,10 +89,10 @@ function ResultsHistory({ user }) {
       <Card className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
         {teaching && <StudentPicker user={user} student={student} setStudent={(value) => { setStudent(value); setPage(1); }} />}
         <Field label="Semester">{(props) => (
-          <select {...props} value={semester} onChange={(event) => { setSemester(event.target.value); setPage(1); }}>
+          <SelectControl {...props} value={semester} onValueChange={(value) => { setSemester(value); setPage(1); }}>
             <option value="">All semesters</option>
             {Array.from({ length: 16 }, (_, index) => <option key={index + 1} value={index + 1}>Semester {index + 1}</option>)}
-          </select>
+          </SelectControl>
         )}</Field>
         <div className="flex items-end">
           <Button
@@ -309,10 +310,10 @@ function Entry({ user }) {
     <div className="space-y-4">
       <Card className="p-4">
         <Field label="Class or subject">{(props) => (
-          <select {...props} value={selected} onChange={(event) => setSelected(event.target.value)} disabled={subjects.isPending}>
+          <SelectControl {...props} value={selected} onValueChange={(value) => setSelected(value)} disabled={subjects.isPending}>
             <option value="">Choose a class</option>
             {subjects.data?.filter((item) => item.isActive).map((item) => <option key={recordId(item)} value={recordId(item)}>{item.code} · {item.name}</option>)}
-          </select>
+          </SelectControl>
         )}</Field>
       </Card>
       {subjects.isError ? <RecordsError error={subjects.error} retry={() => subjects.refetch()} /> : current ? <MarksGrid key={selected} user={user} subject={current} /> : <EmptyRecords>Select a class to start entering marks.</EmptyRecords>}
@@ -330,9 +331,9 @@ export default function ResultsPage() {
       </PageHeading>
       {student ? <ResultsHistory user={user} /> : (
         <Tabs.Root defaultValue="history">
-          <Tabs.List aria-label="Results sections" className="mb-4 flex w-fit gap-1 rounded-control border border-border bg-muted p-1">
-            <Tabs.Trigger value="history" className="rounded-lg px-4 py-2 text-sm font-bold data-[state=active]:bg-card">Results register</Tabs.Trigger>
-            <Tabs.Trigger value="entry" className="rounded-lg px-4 py-2 text-sm font-bold data-[state=active]:bg-card">Enter marks</Tabs.Trigger>
+          <Tabs.List aria-label="Results sections" className={`mb-4 ${tabsListClass}`}>
+            <Tabs.Trigger value="history" className={tabsTriggerClass}>Results register</Tabs.Trigger>
+            <Tabs.Trigger value="entry" className={tabsTriggerClass}>Enter marks</Tabs.Trigger>
           </Tabs.List>
           <Tabs.Content value="history"><ResultsHistory user={user} /></Tabs.Content>
           <Tabs.Content value="entry"><Entry user={user} /></Tabs.Content>

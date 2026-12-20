@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarCheck, ChevronLeft, ChevronRight, Check, Clock3, Save, X } from "lucide-react";
 import { toast } from "sonner";
+import { SelectControl } from "../../components/ui/SelectControl.jsx";
 import { Badge, EmptyRecords, Field, PageHeading, RecordsError, RecordsLoading } from "../../components/ui/Records.jsx";
 import { Avatar, Button, Card } from "../../components/ui/primitives.jsx";
 import { cn } from "../../lib/cn.js";
@@ -233,16 +234,16 @@ export default function AttendancePage() {
       <PageHeading title="Attendance" description={teacher ? "Review participation and mark attendance for an assigned class." : "Review your class attendance by month and subject."} />
       <Card className="grid gap-4 p-4 sm:grid-cols-3">
         <Field label="Class or subject">{(props) => (
-          <select {...props} value={subjectId} onChange={(event) => setSubjectId(event.target.value)}>
+          <SelectControl {...props} value={subjectId} onValueChange={(value) => setSubjectId(value)}>
             <option value="">{teacher ? "Select a class" : "All subjects"}</option>
             {subjects.data?.map((row) => <option key={recordId(row)} value={recordId(row)}>{row.code} · {row.name}</option>)}
-          </select>
+          </SelectControl>
         )}</Field>
         {teacher && <Field label="Student filter">{(props) => (
-          <select {...props} value={studentId} onChange={(event) => setStudentId(event.target.value)}>
+          <SelectControl {...props} value={studentId} onValueChange={(value) => setStudentId(value)}>
             <option value="">All students in class</option>
             {students.data?.map((row) => <option key={recordId(row)} value={recordId(row)}>{row.user?.name} · {row.enrollmentNo}</option>)}
-          </select>
+          </SelectControl>
         )}</Field>}
         <Field label="Class date">{(props) => <input {...props} type="date" value={date} max={today} onChange={(event) => setDay(event.target.value)} />}</Field>
       </Card>

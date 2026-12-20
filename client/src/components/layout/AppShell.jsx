@@ -1,6 +1,6 @@
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../../features/auth/AuthProvider.jsx";
 import { cn } from "../../lib/cn.js";
@@ -35,6 +35,19 @@ export default function AppShell() {
   const [drawer, setDrawer] = useState(false);
   const [command, setCommand] = useState(false);
 
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const desktop = matchMedia("(min-width: 768px)");
+    function closeDrawer(event) {
+      if (event.matches) setDrawer(false);
+    }
+    desktop.addEventListener("change", closeDrawer);
+    return () => desktop.removeEventListener("change", closeDrawer);
+  }, []);
+
   useEffect(() => {
     function shortcut(event) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -61,7 +74,7 @@ export default function AppShell() {
             initial={reducedMotion ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reducedMotion ? 0 : 0.2 }}
-            className={cn("mx-auto max-w-screen-2xl px-4 py-7 outline-none sm:px-6 lg:px-9", user.role === "student" && "pb-24 md:pb-8")}
+            className={cn("mx-auto max-w-screen-2xl px-4 py-5 outline-none sm:px-6 sm:py-7 lg:px-9", user.role === "student" && "pb-24 md:pb-8")}
           >
             <Outlet />
           </motion.main>

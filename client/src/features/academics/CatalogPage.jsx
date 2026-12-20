@@ -5,6 +5,7 @@ import { BookOpen, GraduationCap, Pencil, Plus } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
+import { FormSelect, SelectControl } from "../../components/ui/SelectControl.jsx";
 import { Avatar, Button, Card } from "../../components/ui/primitives.jsx";
 import { Badge, EmptyRecords, Field, Modal, PageHeading, RecordsError, RecordsLoading } from "../../components/ui/Records.jsx";
 import { errorText, readAll, recordId, write } from "../../lib/records.js";
@@ -39,7 +40,7 @@ function CatalogForm({ type, value, initialValues, data, close }) {
     if (defaults[key] && typeof defaults[key] === "object") defaults[key] = recordId(defaults[key]);
   }
   const cache = useQueryClient();
-  const { register, watch, handleSubmit, setError, formState: { errors } } = useForm({ resolver: zodResolver(schema), defaultValues: defaults });
+  const { register, control, watch, handleSubmit, setError, formState: { errors } } = useForm({ resolver: zodResolver(schema), defaultValues: defaults });
   const selectedCourse = data.courses.find((row) => recordId(row) === watch("course"));
   const mutation = useMutation({
     mutationFn: async (form) => {
@@ -77,9 +78,9 @@ function CatalogForm({ type, value, initialValues, data, close }) {
 
   function select(key, title, choices, disabled = false) {
     return <Field label={title} error={errors[key]?.message}>{(props) => (
-      <select {...props} {...register(key)} disabled={disabled}>
+      <FormSelect {...props} control={control} name={key} disabled={disabled}>
         {choices.map(([key, name]) => <option key={key} value={key}>{name}</option>)}
-      </select>
+      </FormSelect>
     )}</Field>;
   }
 
@@ -205,9 +206,9 @@ export default function CatalogPage({ faculty = false }) {
         <Field label={faculty ? "Search faculty" : "Search catalog"}>{(props) => (
           <input {...props} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name, code or department" />
         )}</Field>
-        {!faculty && <Field label="Course filter">{(props) => <select {...props} value={courseFilter} onChange={(event) => setCourseFilter(event.target.value)}>
+        {!faculty && <Field label="Course filter">{(props) => <SelectControl {...props} value={courseFilter} onValueChange={(value) => setCourseFilter(value)}>
           <option value="">All courses</option>{data.courses.map((row) => <option value={recordId(row)} key={recordId(row)}>{row.code} · {row.name}</option>)}
-        </select>}</Field>}
+        </SelectControl>}</Field>}
       </Card>
 
       {faculty ? (

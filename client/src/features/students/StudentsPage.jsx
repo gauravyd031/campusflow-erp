@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Columns3, Download, Ellipsis, Plus, Search } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Columns3, Download, Ellipsis, Plus, RotateCcw } from "lucide-react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
-import { Badge, dropdownClass, EmptyRecords, Field, inputClass, menuItemClass, Modal, PageHeading, RecordsError, RecordsLoading } from "../../components/ui/Records.jsx";
+import { SelectControl } from "../../components/ui/SelectControl.jsx";
+import { Badge, dropdownClass, EmptyRecords, Field, menuItemClass, Modal, PageHeading, RecordsError, RecordsLoading, SearchField } from "../../components/ui/Records.jsx";
 import { Avatar, Button, Card } from "../../components/ui/primitives.jsx";
+import { cn } from "../../lib/cn.js";
 import { download, errorText, read, readAll, recordId, write } from "../../lib/records.js";
 import { campusDate } from "../analytics/dashboard.js";
 import { useAuth } from "../auth/AuthProvider.jsx";
@@ -174,6 +176,19 @@ export default function StudentsPage({ admissions = false }) {
     getRowId: recordId, getCoreRowModel: getCoreRowModel()
   });
   const selected = table.getSelectedRowModel().rows;
+  const initialStatus = admissions ? "pending" : "";
+  const filtered = Boolean(search || course || semester || status !== initialStatus || sorting !== "newest");
+
+  function resetFilters() {
+    setSearch("");
+    setTerm("");
+    setStatus(initialStatus);
+    setCourse("");
+    setSemester("");
+    setSorting("newest");
+    setPage(1);
+    setRowSelection({});
+  }
   const reviewable = selected.filter((row) => row.original.admissionStatus === "pending").map((row) => row.id);
   const total = data.data?.total ?? 0;
   const pageCount = Math.max(1, Math.ceil(total / 12));
@@ -199,45 +214,47 @@ export default function StudentsPage({ admissions = false }) {
         {admin && <Button asChild variant="primary"><Link to="/admissions/new"><Plus size={17} aria-hidden="true" />New admission</Link></Button>}
       </PageHeading>
 
-      <Card className="flex flex-wrap items-end gap-3 p-4">
-        <div className="min-w-48 flex-1">
-          <label htmlFor="student-search" className="mb-1.5 block text-sm font-semibold">Search</label>
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-3 text-muted-foreground" aria-hidden="true" size={17} />
-            <input id="student-search" value={search} onChange={(event) => setSearch(event.target.value)} maxLength={80} placeholder="Name, email or enrollment" className={`${inputClass} pl-9`} />
+      <Card className="p-4 sm:p-5">
+        <div className={cn("grid grid-cols-2 items-end gap-3 lg:grid-cols-4", admin ? "2xl:grid-cols-[minmax(14rem,2fr)_repeat(4,minmax(0,1fr))]" : "2xl:grid-cols-[minmax(14rem,2fr)_repeat(3,minmax(0,1fr))]")}>
+          <SearchField label="Search" className="col-span-2 2xl:col-span-1" value={search} onChange={setSearch} placeholder="Name, email or enrollment" />
+          <Field label="Course">{(props) => <SelectControl {...props} value={course} onValueChange={(value) => filter(setCourse, value)}>
+            <option value="">All courses</option>
+            {courses.data?.map((item) => <option key={recordId(item)} value={recordId(item)}>{item.code}</option>)}
+          </SelectControl>}</Field>
+          <Field label="Semester">{(props) => <SelectControl {...props} value={semester} onValueChange={(value) => filter(setSemester, value)}>
+            <option value="">All semesters</option>
+            {Array.from({ length: 16 }, (_, index) => <option key={index + 1} value={index + 1}>{index + 1}</option>)}
+          </SelectControl>}</Field>
+          {admin && <Field label="Status">{(props) => <SelectControl {...props} value={status} onValueChange={(value) => filter(setStatus, value)}>
+            <option value="">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option>
+          </SelectControl>}</Field>}
+          <Field label="Sort by">{(props) => <SelectControl {...props} value={sorting} onValueChange={(value) => filter(setSorting, value)}>
+            {Object.entries(titleCase).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          </SelectControl>}</Field>
+        </div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
+          <p aria-live="polite" className="text-sm text-muted-foreground">{data.isPending ? "Loading records…" : `${total} ${total === 1 ? "record" : "records"}`}</p>
+          <div className="flex flex-wrap gap-2">
+            {filtered && <Button variant="ghost" onClick={resetFilters}><RotateCcw size={15} aria-hidden="true" />Reset filters</Button>}
+            <Dropdown.Root>
+              <Dropdown.Trigger asChild><Button className="hidden xl:inline-flex"><Columns3 size={16} aria-hidden="true" />Columns</Button></Dropdown.Trigger>
+              <Dropdown.Portal>
+                <Dropdown.Content className={dropdownClass} align="end" sideOffset={6}>
+                  {table.getAllLeafColumns().filter((column) => column.getCanHide()).map((column) => (
+                    <Dropdown.CheckboxItem key={column.id} className={menuItemClass} checked={column.getIsVisible()} onCheckedChange={(checked) => column.toggleVisibility(checked)} onSelect={(event) => event.preventDefault()}>
+                      <span aria-hidden="true" className="grid size-4 place-items-center"><Dropdown.ItemIndicator>✓</Dropdown.ItemIndicator></span>{column.columnDef.header}
+                    </Dropdown.CheckboxItem>
+                  ))}
+                </Dropdown.Content>
+              </Dropdown.Portal>
+            </Dropdown.Root>
           </div>
         </div>
-        <Field label="Course">{(props) => <select {...props} value={course} onChange={(event) => filter(setCourse, event.target.value)}>
-          <option value="">All courses</option>
-          {courses.data?.map((item) => <option key={recordId(item)} value={recordId(item)}>{item.code}</option>)}
-        </select>}</Field>
-        <Field label="Semester">{(props) => <select {...props} value={semester} onChange={(event) => filter(setSemester, event.target.value)}>
-          <option value="">All semesters</option>
-          {Array.from({ length: 16 }, (_, index) => <option key={index + 1} value={index + 1}>{index + 1}</option>)}
-        </select>}</Field>
-        {admin && <Field label="Status">{(props) => <select {...props} value={status} onChange={(event) => filter(setStatus, event.target.value)}>
-          <option value="">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option>
-        </select>}</Field>}
-        <Field label="Sort by">{(props) => <select {...props} value={sorting} onChange={(event) => filter(setSorting, event.target.value)}>
-          {Object.entries(titleCase).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-        </select>}</Field>
-        <Dropdown.Root>
-          <Dropdown.Trigger asChild><Button className="hidden min-h-11 md:inline-flex"><Columns3 size={16} aria-hidden="true" />Columns</Button></Dropdown.Trigger>
-          <Dropdown.Portal>
-            <Dropdown.Content className={dropdownClass} align="end" sideOffset={6}>
-              {table.getAllLeafColumns().filter((column) => column.getCanHide()).map((column) => (
-                <Dropdown.CheckboxItem key={column.id} className={menuItemClass} checked={column.getIsVisible()} onCheckedChange={(checked) => column.toggleVisibility(checked)}>
-                  <Dropdown.ItemIndicator>✓</Dropdown.ItemIndicator>{column.columnDef.header}
-                </Dropdown.CheckboxItem>
-              ))}
-            </Dropdown.Content>
-          </Dropdown.Portal>
-        </Dropdown.Root>
       </Card>
 
       {data.isPending ? <RecordsLoading /> : data.isError ? <RecordsError error={data.error} retry={() => data.refetch()} /> : !rows.length ? <EmptyRecords /> : (
         <>
-          <Card className="hidden max-h-[65vh] overflow-auto md:block">
+          <Card className="hidden max-h-[65vh] overflow-auto xl:block">
             <table className="w-full whitespace-nowrap text-left text-sm">
               <caption className="sr-only">{admissions ? "Admissions" : "Students"} directory</caption>
               <thead className="sticky top-0 z-10 bg-card text-xs text-muted-foreground">
@@ -262,10 +279,10 @@ export default function StudentsPage({ admissions = false }) {
               </tbody>
             </table>
           </Card>
-          <ul className="space-y-3 md:hidden">
+          <ul className="grid gap-3 lg:grid-cols-2 xl:hidden">
             {table.getRowModel().rows.map((row) => {
               const student = row.original;
-              return <li key={row.id}><Card className="p-4">
+              return <li key={row.id}><Card className={cn("h-full p-4", row.getIsSelected() && "border-ring bg-muted/50")}>
                 <div className="flex items-center gap-3">
                   {admin && <Checkbox aria-label={`Select ${student.user?.name ?? student.enrollmentNo}`} checked={row.getIsSelected()} onChange={row.getToggleSelectedHandler()} />}
                   <Avatar name={student.user?.name ?? student.enrollmentNo} />
@@ -282,7 +299,7 @@ export default function StudentsPage({ admissions = false }) {
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-        <span aria-live="polite">{total} {total === 1 ? "record" : "records"} · Page {page} of {pageCount}</span>
+        <span aria-live="polite">Page {page} of {pageCount}</span>
         <div className="flex gap-2">
           <Button size="icon" aria-label="Previous page" disabled={page <= 1 || data.isPending} onClick={() => { setPage(page - 1); setRowSelection({}); }}><ChevronLeft size={17} /></Button>
           <Button size="icon" aria-label="Next page" disabled={page >= pageCount || data.isPending} onClick={() => { setPage(page + 1); setRowSelection({}); }}><ChevronRight size={17} /></Button>
@@ -290,7 +307,7 @@ export default function StudentsPage({ admissions = false }) {
       </div>
 
       {selected.length > 0 && (
-        <div className="fixed inset-x-3 bottom-3 z-30 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-2 rounded-card border border-border bg-card/95 p-2 shadow-raised backdrop-blur-md">
+        <div className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-2 rounded-card border border-border bg-card/95 p-2 shadow-raised backdrop-blur-md">
           <span className="px-2 text-sm font-bold">{selected.length} selected</span>
           <Button disabled={!reviewable.length} onClick={() => setReview({ ids: reviewable, status: "approved" })}>Approve pending</Button>
           <Button disabled={!reviewable.length} onClick={() => setReview({ ids: reviewable, status: "rejected" })}>Reject pending</Button>

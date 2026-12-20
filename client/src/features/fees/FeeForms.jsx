@@ -4,6 +4,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
+import { FormSelect } from "../../components/ui/SelectControl.jsx";
 import { Button } from "../../components/ui/primitives.jsx";
 import { Field, Modal } from "../../components/ui/Records.jsx";
 import { errorText, recordId, write } from "../../lib/records.js";
@@ -51,7 +52,7 @@ const paymentSchema = z.object({
 export function PaymentForm({ student, data, structureId, close, onReceipt }) {
   const cache = useQueryClient();
   const outstanding = data.items.filter((row) => row.outstanding > 0);
-  const { register, watch, setError, handleSubmit, formState: { errors } } = useForm({
+  const { register, control, watch, setError, handleSubmit, formState: { errors } } = useForm({
     resolver: zodResolver(paymentSchema),
     defaultValues: { structure: structureId ?? recordId(outstanding[0]?.structure) ?? "", amountPaid: "", method: "upi", transactionId: "", notes: "" }
   });
@@ -78,15 +79,15 @@ export function PaymentForm({ student, data, structureId, close, onReceipt }) {
     <Modal open onOpenChange={(open) => !open && !save.isPending && close()} title="Record payment" description="Record a payment already received by the institution.">
       <form noValidate onSubmit={handleSubmit((values) => save.mutate(values))} className="space-y-4">
         <Field label="Fee structure" error={errors.structure?.message}>{(props) => (
-          <select {...props} {...register("structure")}>
+          <FormSelect {...props} control={control} name={"structure"}>
             <option value="">Select a semester</option>
             {outstanding.map((row) => <option key={recordId(row.structure)} value={recordId(row.structure)}>Semester {row.structure.semester} · {cash(row.outstanding, data.currency)} due</option>)}
-          </select>
+          </FormSelect>
         )}</Field>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label={`Amount (${data.currency})`} error={errors.amountPaid?.message}>{(props) => <input {...props} {...register("amountPaid")} inputMode="decimal" />}</Field>
           <Field label="Payment method" error={errors.method?.message}>{(props) => (
-            <select {...props} {...register("method")}>{methods.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
+            <FormSelect {...props} control={control} name={"method"}>{methods.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</FormSelect>
           )}</Field>
         </div>
         <Field label="Transaction reference" error={errors.transactionId?.message}>{(props) => <input {...props} {...register("transactionId")} maxLength={120} />}</Field>
@@ -144,9 +145,9 @@ export function StructureForm({ value, courses, currency, close }) {
         <Field label="Course" error={errors.course?.message}>{(props) => editing ? (
           <input {...props} readOnly value={selectedCourse?.name ?? "Course"} />
         ) : (
-          <select {...props} {...register("course")}>
+          <FormSelect {...props} control={control} name={"course"}>
             <option value="">Choose a course</option>{courses.filter((row) => row.isActive).map((row) => <option key={recordId(row)} value={recordId(row)}>{row.code} · {row.name}</option>)}
-          </select>
+          </FormSelect>
         )}</Field>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Semester" error={errors.semester?.message}>{(props) => <input {...props} {...register("semester")} type="number" min={1} max={selectedCourse?.durationSems ?? 16} readOnly={editing} />}</Field>

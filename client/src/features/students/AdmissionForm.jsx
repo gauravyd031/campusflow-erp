@@ -5,6 +5,7 @@ import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import { FormSelect } from "../../components/ui/SelectControl.jsx";
 import { Button, Card } from "../../components/ui/primitives.jsx";
 import { Field, PageHeading, RecordsError, RecordsLoading } from "../../components/ui/Records.jsx";
 import { readAll, recordId, write } from "../../lib/records.js";
@@ -48,7 +49,7 @@ export default function AdmissionForm({ student }) {
   });
 
   const {
-    register, handleSubmit, trigger, watch, setValue, setError,
+    register, control, handleSubmit, trigger, watch, setValue, setError,
     formState: { errors, isSubmitting }
   } = useForm({ defaultValues: admissionDefaults(student), resolver: zodResolver(editing ? profileSchema : admissionSchema) });
 
@@ -71,9 +72,9 @@ export default function AdmissionForm({ student }) {
   const select = (key, label, choices, disabled = false) => (
     <Field key={key} label={label} error={getError(errors, key)}>
       {(props) => (
-        <select {...props} {...register(key)} disabled={disabled}>
+        <FormSelect {...props} control={control} name={key} disabled={disabled}>
           {choices.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
-        </select>
+        </FormSelect>
       )}
     </Field>
   );

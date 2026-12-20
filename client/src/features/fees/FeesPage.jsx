@@ -3,7 +3,8 @@ import * as Tabs from "@radix-ui/react-tabs";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Archive, CalendarClock, Download, Pencil, Plus, Receipt, Wallet } from "lucide-react";
 import { toast } from "sonner";
-import { Badge, EmptyRecords, Field, Modal, PageHeading, RecordsError, RecordsLoading } from "../../components/ui/Records.jsx";
+import { SelectControl } from "../../components/ui/SelectControl.jsx";
+import { Badge, EmptyRecords, Field, Modal, PageHeading, RecordsError, RecordsLoading, tabsListClass, tabsTriggerClass } from "../../components/ui/Records.jsx";
 import { Button, Card } from "../../components/ui/primitives.jsx";
 import { download, errorText, read, readAll, recordId, write } from "../../lib/records.js";
 import { api } from "../../lib/api.js";
@@ -217,15 +218,15 @@ function Ledger({ user }) {
     <div className="space-y-4">
       {admin && <Card className="grid gap-3 p-4 sm:grid-cols-2">
         <Field label="Find student">{(props) => <input {...props} value={search} maxLength={80} onChange={(event) => setSearch(event.target.value)} placeholder="Name or enrollment number" />}</Field>
-        <Field label="Student account">{(props) => <select {...props} value={student} onChange={(event) => {
-          const id = event.target.value;
+        <Field label="Student account">{(props) => <SelectControl {...props} value={student} onValueChange={(value) => {
+          const id = value;
           setStudent(id);
           setStudentName(options.find((row) => recordId(row) === id)?.user?.name ?? "");
         }}>
           <option value="">Choose a student</option>
           {outsideResults && <option value={student}>{studentName}</option>}
           {options.map((row) => <option key={recordId(row)} value={recordId(row)}>{row.user?.name} · {row.enrollmentNo}</option>)}
-        </select>}</Field>
+        </SelectControl>}</Field>
       </Card>}
       {students.isError && <RecordsError error={students.error} retry={() => students.refetch()} />}
       {admin && !student ? <EmptyRecords>Select an approved student to open their fee ledger.</EmptyRecords> : dues.isPending ? <RecordsLoading label="Loading fee ledger" /> : dues.isError ? <RecordsError error={dues.error} retry={() => dues.refetch()} /> : (
@@ -243,9 +244,9 @@ export default function FeesPage() {
       <PageHeading title="Fees" description={admin ? "Review balances, record payments and maintain semester fee structures." : "See your balances, deadlines and payment receipts."} />
       {!admin ? <Ledger user={user} /> : (
         <Tabs.Root defaultValue="ledger">
-          <Tabs.List aria-label="Fee sections" className="mb-4 flex w-fit gap-1 rounded-control border border-border bg-muted p-1">
-            <Tabs.Trigger value="ledger" className="rounded-lg px-4 py-2 text-sm font-bold data-[state=active]:bg-card">Student ledger</Tabs.Trigger>
-            <Tabs.Trigger value="structures" className="rounded-lg px-4 py-2 text-sm font-bold data-[state=active]:bg-card">Fee structures</Tabs.Trigger>
+          <Tabs.List aria-label="Fee sections" className={`mb-4 ${tabsListClass}`}>
+            <Tabs.Trigger value="ledger" className={tabsTriggerClass}>Student ledger</Tabs.Trigger>
+            <Tabs.Trigger value="structures" className={tabsTriggerClass}>Fee structures</Tabs.Trigger>
           </Tabs.List>
           <Tabs.Content value="ledger"><Ledger user={user} /></Tabs.Content>
           <Tabs.Content value="structures"><Structures user={user} /></Tabs.Content>

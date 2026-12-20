@@ -88,7 +88,7 @@ export default function UsersPage() {
         </Card>
       )}
       <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
-        <span>{records.length} accounts · Page {page} of {pageCount}</span>
+        <span>{records.length} {records.length === 1 ? "account" : "accounts"} · Page {page} of {pageCount}</span>
         <div className="flex gap-2"><Button disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</Button><Button disabled={page >= pageCount} onClick={() => setPage(page + 1)}>Next</Button></div>
       </div>
       {open && <NewAccount close={() => setOpen(false)} />}

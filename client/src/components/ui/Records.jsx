@@ -21,22 +21,22 @@ export function Field({ label, error, children }) {
 }
 
 const badgeTones = {
-  approved: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200",
-  present: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200",
-  paid: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200",
-  pass: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200",
-  pending: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
-  partial: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
-  late: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
-  rejected: "bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-200",
-  absent: "bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-200",
-  overdue: "bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-200",
-  fail: "bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-200"
+  approved: "bg-success-soft text-success-ink",
+  present: "bg-success-soft text-success-ink",
+  paid: "bg-success-soft text-success-ink",
+  pass: "bg-success-soft text-success-ink",
+  pending: "bg-warning-soft text-warning-ink",
+  partial: "bg-warning-soft text-warning-ink",
+  late: "bg-warning-soft text-warning-ink",
+  rejected: "bg-danger-soft text-danger-ink",
+  absent: "bg-danger-soft text-danger-ink",
+  overdue: "bg-danger-soft text-danger-ink",
+  fail: "bg-danger-soft text-danger-ink"
 };
 
 const gradeTones = Object.fromEntries([
   ...["O", "A+", "A"].map((grade) => [grade, badgeTones.approved]),
-  ...["B+", "B", "C", "P"].map((grade) => [grade, "bg-indigo-100 text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200"]),
+  ...["B+", "B", "C", "P"].map((grade) => [grade, "bg-info-soft text-info-ink"]),
   ["F", badgeTones.fail]
 ]);
 

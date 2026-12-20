@@ -26,7 +26,7 @@ function SidebarLinks({ role, collapsed, onNavigate }) {
                 className={({ isActive }) => cn(
                   "relative flex min-h-11 items-center gap-3 rounded-control px-3 text-sm font-semibold hover:bg-muted",
                   collapsed && "justify-center px-2",
-                  isActive && "bg-brand text-primary-foreground hover:bg-brand"
+                  isActive && "bg-brand text-primary-foreground shadow-card ring-1 ring-inset ring-white/15 hover:bg-brand"
                 )}
               >
                 <Icon aria-hidden="true" size={18} className="shrink-0" />

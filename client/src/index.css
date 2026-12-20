@@ -7,41 +7,93 @@
 @layer base {
   :root {
     color-scheme: light;
-    --background: 248 249 252;
-    --foreground: 24 26 47;
-    --card: 255 255 255;
-    --muted: 239 237 251;
-    --muted-foreground: 88 91 118;
-    --border: 225 225 239;
-    --ring: 79 70 229;
-    --primary: 79 70 229;
-    --primary-end: 124 58 237;
+    --background: 246 245 239;
+    --foreground: 24 50 61;
+    --card: 255 254 251;
+    --muted: 232 239 236;
+    --muted-foreground: 82 102 106;
+    --border: 212 223 218;
+    --input: 118 137 134;
+    --ring: 23 108 99;
+    --primary: 36 76 104;
+    --primary-end: 20 102 93;
     --primary-foreground: 255 255 255;
-    --accent: 245 158 11;
-    --accent-foreground: 44 25 0;
-    --success: 16 185 129;
-    --warning: 245 158 11;
-    --danger: 239 68 68;
-    --info: 14 165 233;
-    --danger-text: 172 28 35;
+    --accent: 236 185 109;
+    --accent-foreground: 58 39 13;
+    --success: 25 115 84;
+    --warning: 151 96 25;
+    --danger: 172 68 72;
+    --info: 47 103 135;
+    --success-soft: 225 241 231;
+    --success-ink: 32 90 70;
+    --warning-soft: 249 236 212;
+    --warning-ink: 117 71 15;
+    --danger-soft: 248 231 230;
+    --danger-ink: 147 50 56;
+    --info-soft: 230 239 245;
+    --info-ink: 49 90 115;
+    --chart-attendance: 22 117 106;
+    --chart-finance: 150 97 24;
+    --chart-admissions: 53 108 154;
+    --chart-grade-1: 20 102 93;
+    --chart-grade-2: 56 145 122;
+    --chart-grade-3: 67 111 150;
+    --chart-grade-4: 104 124 160;
+    --chart-grade-5: 147 114 76;
+    --chart-grade-6: 177 124 37;
+    --chart-grade-7: 157 95 96;
+    --chart-grade-8: 165 66 73;
+    --campus-navy: 20 45 62;
+    --campus-teal: 28 91 88;
+    --campus-mist: 216 233 227;
+    --campus-sage: 157 220 201;
+    --campus-gold: 244 203 135;
     --radius-card: 16px;
     --radius-control: 12px;
-    --shadow-card: 0 1px 2px rgb(32 26 73 / 0.04), 0 10px 30px rgb(32 26 73 / 0.06);
-    --shadow-raised: 0 8px 22px rgb(41 30 108 / 0.10), 0 22px 65px rgb(41 30 108 / 0.12);
+    --shadow-card: 0 1px 2px rgb(20 45 62 / 0.04), 0 8px 22px rgb(20 45 62 / 0.055);
+    --shadow-raised: 0 8px 24px rgb(20 45 62 / 0.12), 0 22px 60px rgb(20 45 62 / 0.11);
   }
 
   .dark {
     color-scheme: dark;
-    --background: 11 13 23;
-    --foreground: 243 242 255;
-    --card: 18 21 42;
-    --muted: 29 31 58;
-    --muted-foreground: 169 172 202;
-    --border: 48 51 77;
-    --ring: 165 155 255;
-    --danger-text: 255 168 173;
-    --shadow-card: 0 1px 0 rgb(255 255 255 / 0.08), 0 12px 35px rgb(0 0 0 / 0.25);
-    --shadow-raised: 0 12px 44px rgb(0 0 0 / 0.48), 0 0 48px rgb(79 70 229 / 0.13);
+    --background: 16 29 37;
+    --foreground: 236 244 241;
+    --card: 24 42 51;
+    --muted: 35 58 66;
+    --muted-foreground: 179 200 201;
+    --border: 56 81 91;
+    --input: 104 137 147;
+    --ring: 136 217 198;
+    --primary: 43 88 115;
+    --primary-end: 26 106 97;
+    --primary-foreground: 255 255 255;
+    --accent: 240 193 131;
+    --accent-foreground: 54 36 12;
+    --success: 133 202 169;
+    --warning: 240 187 115;
+    --danger: 240 160 156;
+    --info: 146 187 218;
+    --success-soft: 34 70 59;
+    --success-ink: 171 227 200;
+    --warning-soft: 73 59 38;
+    --warning-ink: 244 204 140;
+    --danger-soft: 76 51 58;
+    --danger-ink: 246 184 182;
+    --info-soft: 40 63 83;
+    --info-ink: 179 215 239;
+    --chart-attendance: 118 204 184;
+    --chart-finance: 233 184 118;
+    --chart-admissions: 145 189 229;
+    --chart-grade-1: 108 198 175;
+    --chart-grade-2: 160 211 164;
+    --chart-grade-3: 135 175 230;
+    --chart-grade-4: 172 175 220;
+    --chart-grade-5: 212 171 130;
+    --chart-grade-6: 233 188 104;
+    --chart-grade-7: 215 144 148;
+    --chart-grade-8: 237 119 125;
+    --shadow-card: 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 32px rgb(0 0 0 / 0.21);
+    --shadow-raised: 0 12px 48px rgb(0 0 0 / 0.43), 0 0 34px rgb(49 132 120 / 0.12);
   }
 
   body {
@@ -64,28 +116,44 @@
 @layer components {
   .login-campus {
     background:
-      radial-gradient(ellipse at 80% 18%, rgb(124 58 237 / 0.65), transparent 50%),
-      radial-gradient(ellipse at 15% 90%, rgb(79 70 229 / 0.8), transparent 53%),
-      linear-gradient(145deg, #17123b, #261658 52%, #171333);
+      radial-gradient(ellipse at 88% 14%, rgb(var(--campus-teal) / 0.95), transparent 59%),
+      radial-gradient(ellipse at 14% 95%, rgb(var(--primary) / 0.8), transparent 58%),
+      linear-gradient(145deg, rgb(var(--campus-navy)), rgb(21 54 66) 53%, rgb(16 40 52));
   }
 
   .login-mesh {
     background:
-      radial-gradient(circle at 72% 65%, rgb(245 158 11 / 0.24), transparent 25%),
-      radial-gradient(circle at 31% 25%, rgb(161 139 255 / 0.36), transparent 47%);
+      radial-gradient(circle at 75% 69%, rgb(var(--campus-gold) / 0.2), transparent 28%),
+      radial-gradient(circle at 31% 22%, rgb(var(--campus-sage) / 0.16), transparent 48%);
     animation: login-mesh-shift 14s ease-in-out infinite alternate;
   }
 
   .login-grid {
     background-image:
-      linear-gradient(rgb(255 255 255 / 0.065) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.065) 1px, transparent 1px);
+      linear-gradient(rgb(var(--campus-mist) / 0.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--campus-mist) / 0.10) 1px, transparent 1px);
     background-size: 36px 36px;
     mask-image: radial-gradient(ellipse at center, black 10%, transparent 76%);
   }
 
   .login-glass {
-    @apply rounded-card border border-white/25 bg-white/10 shadow-raised backdrop-blur-xl;
+    @apply rounded-card shadow-raised backdrop-blur-xl;
+    border: 1px solid rgb(var(--campus-mist) / 0.24);
+    background: rgb(var(--campus-mist) / 0.10);
+  }
+
+  .campus-banner {
+    background:
+      radial-gradient(ellipse at 87% 14%, rgb(var(--campus-sage) / 0.27), transparent 47%),
+      radial-gradient(ellipse at 65% 110%, rgb(var(--campus-gold) / 0.24), transparent 38%),
+      linear-gradient(110deg, rgb(var(--campus-navy)), rgb(var(--campus-teal)));
+  }
+
+  .campus-hero {
+    background:
+      radial-gradient(ellipse at 96% 4%, rgb(var(--chart-attendance) / 0.13), transparent 56%),
+      radial-gradient(ellipse at 74% 120%, rgb(var(--accent) / 0.22), transparent 54%),
+      rgb(var(--card));
   }
 
   .login-control {
@@ -93,7 +161,7 @@
   }
 
   .login-error {
-    color: rgb(var(--danger-text));
+    color: rgb(var(--danger-ink));
   }
 }
 

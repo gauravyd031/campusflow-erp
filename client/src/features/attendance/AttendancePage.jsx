@@ -59,9 +59,9 @@ function MonthCalendar({ month, setMonth, selected, setSelected, counts, today }
           const summary = counts.get(day);
           const count = summary?.total ?? 0;
           const rate = count ? Math.round((summary.present + summary.late) * 100 / count) : 0;
-          const tone = !count ? "bg-muted/50" : rate >= 85 ? "bg-emerald-200 text-emerald-950 dark:bg-emerald-900 dark:text-emerald-50"
-            : rate >= 60 ? "bg-amber-200 text-amber-950 dark:bg-amber-900 dark:text-amber-50"
-              : "bg-red-200 text-red-950 dark:bg-red-900 dark:text-red-50";
+          const tone = !count ? "bg-muted/50" : rate >= 85 ? "bg-success-soft text-success-ink"
+            : rate >= 60 ? "bg-warning-soft text-warning-ink"
+              : "bg-danger-soft text-danger-ink";
           return (
             <button
               key={day}

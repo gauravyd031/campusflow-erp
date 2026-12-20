@@ -24,7 +24,7 @@ function Ring({ value }) {
     <div role="img" aria-label={`Attendance ${percentage(value)}`} className="relative grid size-[7.5rem] shrink-0 place-items-center">
       <svg viewBox="0 0 100 100" className="absolute size-full -rotate-90" aria-hidden="true">
         <circle cx="50" cy="50" r="42" fill="none" stroke="rgb(var(--muted))" strokeWidth="9" />
-        <circle cx="50" cy="50" r="42" fill="none" stroke="#8b73ff" strokeWidth="9" pathLength="100" strokeLinecap="round" strokeDasharray={`${Math.min(100, value)} 100`} />
+        <circle cx="50" cy="50" r="42" fill="none" stroke="rgb(var(--chart-attendance))" strokeWidth="9" pathLength="100" strokeLinecap="round" strokeDasharray={`${Math.min(100, value)} 100`} />
       </svg>
       <span aria-hidden="true" className="font-heading text-xl font-extrabold tabular-nums">{percentage(value)}</span>
     </div>
@@ -180,7 +180,7 @@ function ProfileContent({ student, user }) {
     <div className="space-y-5">
       {user.role !== "student" && <Button asChild variant="ghost"><Link to="/students"><ArrowLeft size={16} aria-hidden="true" />Students</Link></Button>}
       <Card className="overflow-hidden">
-        <div aria-hidden="true" className="h-28 bg-[radial-gradient(circle_at_85%_12%,#c084fc,transparent_43%),linear-gradient(110deg,#292062,#4f46e5_65%,#7c3aed)] sm:h-36" />
+        <div aria-hidden="true" className="h-28 campus-banner sm:h-36" />
         <div className="relative px-5 pb-5 pt-11 sm:px-7">
           <div className="absolute -top-8 grid size-[4.5rem] place-items-center rounded-full border-4 border-card bg-muted [&>span]:size-full [&>span]:text-xl">
             <Avatar name={student.user?.name ?? user.name} />

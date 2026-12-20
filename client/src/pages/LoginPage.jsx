@@ -70,7 +70,7 @@ function CampusPanel() {
         <h2 className="max-w-[13ch] text-5xl font-extrabold leading-[1.1] xl:text-6xl">
           A clearer view of campus life.
         </h2>
-        <p className="mt-5 max-w-sm text-base leading-relaxed text-indigo-100">
+        <p className="mt-5 max-w-sm text-base leading-relaxed text-campus-mist">
           Follow the student journey from first admission to final results.
         </p>
 
@@ -78,25 +78,25 @@ function CampusPanel() {
           <motion.div {...floating(-7, 0)} className="login-glass absolute left-1 top-8 flex items-center gap-4 p-4 xl:left-4">
             <div
               className="grid size-[3.75rem] place-items-center rounded-full p-[5px]"
-              style={{ background: "conic-gradient(#c4b5fd 0% 92%, rgb(255 255 255 / 0.2) 92% 100%)" }}
+              style={{ background: "conic-gradient(rgb(var(--campus-sage)) 0% 92%, rgb(255 255 255 / 0.2) 92% 100%)" }}
             >
-              <span className="grid size-full place-items-center rounded-full bg-[#30235c] text-sm font-bold tabular-nums">
+              <span className="grid size-full place-items-center rounded-full bg-campus-navy text-sm font-bold tabular-nums">
                 92%
               </span>
             </div>
             <div>
               <p className="text-sm font-semibold">Attendance</p>
-              <p className="mt-1 text-xs text-indigo-100">This semester</p>
+              <p className="mt-1 text-xs text-campus-mist">This semester</p>
             </div>
           </motion.div>
 
           <motion.div {...floating(-9, 0.7)} className="login-glass absolute right-1 top-24 flex items-center gap-3 p-4 xl:right-2">
-            <span className="grid size-9 place-items-center rounded-control bg-amber-200/20 text-amber-200">
+            <span className="grid size-9 place-items-center rounded-control bg-campus-gold/20 text-campus-gold">
               <Wallet size={17} />
             </span>
             <div>
               <p className="text-sm font-semibold">Fees received</p>
-              <p className="mt-1 flex items-center gap-1 text-xs text-emerald-200">
+              <p className="mt-1 flex items-center gap-1 text-xs text-campus-sage">
                 <Check size={13} />
                 Receipt ready
               </p>
@@ -104,11 +104,11 @@ function CampusPanel() {
           </motion.div>
 
           <motion.div {...floating(-6, 1.2)} className="login-glass absolute bottom-3 left-[16%] flex items-center gap-3 p-3">
-            <span className="grid size-9 place-items-center rounded-control bg-indigo-200/20 text-indigo-100">
+            <span className="grid size-9 place-items-center rounded-control bg-campus-sage/15 text-campus-mist">
               <BookOpenCheck size={17} />
             </span>
             <p className="text-sm font-semibold">Semester results</p>
-            <span className="rounded-full bg-indigo-100 px-2.5 py-1 text-xs font-bold text-indigo-950">A+</span>
+            <span className="rounded-full bg-campus-mist px-2.5 py-1 text-xs font-bold text-campus-navy">A+</span>
           </motion.div>
         </div>
       </div>
@@ -175,7 +175,7 @@ export default function LoginPage({
       <CampusPanel />
 
       <section aria-labelledby={`${baseId}-title`} className="relative flex min-h-screen items-center justify-center px-5 py-12 sm:px-10 lg:py-16">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-muted/60 to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-muted/70 to-transparent" />
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

@@ -5,6 +5,8 @@ import {
   CalendarClock, ClipboardList, GraduationCap, RefreshCw, Users, Wallet
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Badge } from "../../components/ui/Records.jsx";
+import { cn } from "../../lib/cn.js";
 import { Button, Card, Skeleton } from "../../components/ui/primitives.jsx";
 import { GradeChart, SeriesChart, Sparkline } from "../../components/charts/DashboardCharts.jsx";
 import { useAuth } from "../auth/AuthProvider.jsx";
@@ -18,11 +20,12 @@ const quickActions = {
 
 const dashboardTitle = { admin: "Campus overview", faculty: "Teaching workspace", student: "Student overview" };
 const dateLabel = new Intl.DateTimeFormat(undefined, { dateStyle: "full" });
-const statusLabels = {
-  present: "Present", absent: "Absent", late: "Late",
-  approved: "Approved", pending: "Pending", rejected: "Rejected",
-  overdue: "Overdue", partial: "Partially paid"
-};
+const metricTones = new Map([
+  [CalendarCheck, "bg-success-soft text-success-ink"],
+  [Wallet, "bg-warning-soft text-warning-ink"],
+  [ClipboardList, "bg-warning-soft text-warning-ink"],
+  [GraduationCap, "bg-info-soft text-info-ink"]
+]);
 
 function AnimatedValue({ value, format }) {
   const reduceMotion = useReducedMotion();
@@ -59,7 +62,7 @@ function MetricCard({ metric, index }) {
     >
       <Card className="h-full p-4 transition-shadow hover:shadow-raised motion-safe:transition-all motion-safe:hover:-translate-y-0.5 sm:p-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="grid size-10 shrink-0 place-items-center rounded-control bg-brand text-white"><Icon size={18} aria-hidden="true" /></span>
+          <span className={cn("grid size-10 shrink-0 place-items-center rounded-control", metricTones.get(Icon) ?? "bg-info-soft text-info-ink")}><Icon size={18} aria-hidden="true" /></span>
           {metric.change != null && metric.change !== 0 && (
             <span
               title="Attendance difference between the two halves of the current period"
@@ -159,7 +162,7 @@ function Activity({ role, data }) {
                   <p className="truncate text-sm font-semibold">{title ?? "Attendance recorded"}</p>
                   <p className="mt-1 text-xs text-muted-foreground">{[description, campusDate(admissions ? row.createdAt : row.date)].filter(Boolean).join(" · ")}</p>
                 </div>
-                <span className="rounded-full bg-muted px-2 py-1 text-xs font-semibold">{statusLabels[status] ?? status}</span>
+                <Badge value={status} />
               </li>
             );
           })}
@@ -258,8 +261,7 @@ export default function DashboardPage() {
   const data = query.data;
   return (
     <div className="space-y-5">
-      <header className="relative isolate overflow-hidden rounded-card border border-border bg-card px-5 py-6 shadow-card sm:flex sm:items-end sm:justify-between sm:gap-5 sm:px-7">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(124,58,237,0.18),transparent_58%)]" />
+      <header className="campus-hero relative isolate overflow-hidden rounded-card border border-border px-5 py-6 shadow-card sm:flex sm:items-end sm:justify-between sm:gap-5 sm:px-7">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">{dashboardTitle[role]}</p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Welcome, {name}</h1>

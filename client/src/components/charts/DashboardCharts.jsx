@@ -8,7 +8,10 @@ import { ChartNoAxesCombined } from "lucide-react";
 import { Card } from "../ui/primitives.jsx";
 import { cash, number, periodLabel } from "../../features/analytics/dashboard.js";
 
-const colors = ["#4f46e5", "#7c3aed", "#0ea5e9", "#10b981", "#f59e0b", "#f97316", "#ec4899", "#ef4444"];
+const colors = Array.from({ length: 8 }, (_, index) => `rgb(var(--chart-grade-${index + 1}))`);
+const attendanceColor = "rgb(var(--chart-attendance))";
+const feeColor = "rgb(var(--chart-finance))";
+const admissionsColor = "rgb(var(--chart-admissions))";
 const axis = "rgb(var(--muted-foreground))";
 const grid = "rgb(var(--border))";
 const tooltip = {
@@ -78,8 +81,8 @@ export function SeriesChart({ type, title, subtitle, rows, currency }) {
               <Panel data={rows} margin={{ top: 7, right: 6, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id={fillId} x1="0" x2="0" y1="0" y2="1">
-                    <stop stopColor="#7c3aed" stopOpacity={0.34} />
-                    <stop offset="100%" stopColor="#7c3aed" stopOpacity={0.01} />
+                    <stop stopColor={attendanceColor} stopOpacity={0.34} />
+                    <stop offset="100%" stopColor={attendanceColor} stopOpacity={0.01} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid vertical={false} stroke={grid} strokeDasharray="4 5" />
@@ -94,9 +97,9 @@ export function SeriesChart({ type, title, subtitle, rows, currency }) {
                   tick={{ fill: axis, fontSize: 10 }}
                 />
                 <Tooltip contentStyle={tooltip} labelFormatter={periodLabel} formatter={(value) => [formatter(value), title]} />
-                {type === "attendance" && <Area dataKey={key} type="monotone" stroke="#8b73ff" strokeWidth={2.5} fill={`url(#${fillId})`} isAnimationActive={!reduceMotion} />}
-                {type === "fees" && <Bar dataKey={key} fill="#7c3aed" radius={[6, 6, 0, 0]} maxBarSize={42} isAnimationActive={!reduceMotion} />}
-                {type === "admissions" && <Line dataKey={key} type="monotone" stroke="#0ea5e9" strokeWidth={2.5} dot={{ r: 3 }} isAnimationActive={!reduceMotion} />}
+                {type === "attendance" && <Area dataKey={key} type="monotone" stroke={attendanceColor} strokeWidth={2.5} fill={`url(#${fillId})`} isAnimationActive={!reduceMotion} />}
+                {type === "fees" && <Bar dataKey={key} fill={feeColor} radius={[6, 6, 0, 0]} maxBarSize={42} isAnimationActive={!reduceMotion} />}
+                {type === "admissions" && <Line dataKey={key} type="monotone" stroke={admissionsColor} strokeWidth={2.5} dot={{ r: 3 }} isAnimationActive={!reduceMotion} />}
               </Panel>
             </ResponsiveContainer>
           </div>
@@ -155,7 +158,7 @@ export function Sparkline({ rows, dataKey }) {
     <div aria-hidden="true" className="pointer-events-none h-10 w-[74px] shrink-0">
       <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
         <LineChart data={rows.slice(-16)} margin={{ top: 4, right: 1, bottom: 4, left: 1 }}>
-          <Line dataKey={dataKey} stroke="#8b73ff" type="monotone" strokeWidth={2} dot={false} isAnimationActive={!reduceMotion} />
+          <Line dataKey={dataKey} stroke={attendanceColor} type="monotone" strokeWidth={2} dot={false} isAnimationActive={!reduceMotion} />
         </LineChart>
       </ResponsiveContainer>
     </div>

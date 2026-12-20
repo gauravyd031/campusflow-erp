@@ -15,7 +15,7 @@ export default {
         muted: token("muted"),
         "muted-foreground": token("muted-foreground"),
         border: token("border"),
-        input: token("border"),
+        input: token("input"),
         ring: token("ring"),
         primary: {
           DEFAULT: token("primary"),
@@ -26,10 +26,17 @@ export default {
           DEFAULT: token("accent"),
           foreground: token("accent-foreground")
         },
-        success: token("success"),
-        warning: token("warning"),
-        danger: token("danger"),
-        info: token("info")
+        success: { DEFAULT: token("success"), soft: token("success-soft"), ink: token("success-ink") },
+        warning: { DEFAULT: token("warning"), soft: token("warning-soft"), ink: token("warning-ink") },
+        danger: { DEFAULT: token("danger"), soft: token("danger-soft"), ink: token("danger-ink") },
+        info: { DEFAULT: token("info"), soft: token("info-soft"), ink: token("info-ink") },
+        campus: {
+          navy: token("campus-navy"),
+          teal: token("campus-teal"),
+          mist: token("campus-mist"),
+          sage: token("campus-sage"),
+          gold: token("campus-gold")
+        }
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],

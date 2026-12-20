@@ -79,7 +79,7 @@ export async function marksheet(req, res) {
   const results = await Result.find(filter)
     .populate(population).populate("subject", "name credits").sort({ semester: 1, subject: 1 }).limit(500);
   if (!results.length) throw new HttpError(404, "No published results");
-  const label = query.semester ? "SGPA" : "CGPA";
+  const label = req.user.role === "faculty" ? "GPA for assigned subjects" : query.semester ? "SGPA" : "CGPA";
   return exportRows(res, "campusflow-marksheet", "Academic marksheet", kinds.results, results.map(resultRow), "pdf", [`${label} ${calculateCGPA(results).toFixed(2)}`]);
 }
 
@@ -113,6 +113,15 @@ export async function report(req, res) {
   } else {
     const filter = await academicFilter(req.user, { student, ...range }, type);
     const model = type === "attendance" ? Attendance : Result;
+    if (type === "results" && (range.from || range.to)) {
+      filter.$and.push({
+        publishedAt: trusted({
+          $ne: null,
+          ...(range.from && { $gte: range.from }),
+          ...(range.to && { $lt: addDays(range.to, 1) })
+        })
+      });
+    }
     const records = await model.find(filter).populate(population).populate("subject", "name credits").limit(limit);
     rows = cap(records).map(type === "attendance" ? attendanceRow : resultRow);
   }

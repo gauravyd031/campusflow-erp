@@ -34,8 +34,14 @@ const badgeTones = {
   fail: "bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-200"
 };
 
+const gradeTones = Object.fromEntries([
+  ...["O", "A+", "A"].map((grade) => [grade, badgeTones.approved]),
+  ...["B+", "B", "C", "P"].map((grade) => [grade, "bg-indigo-100 text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200"]),
+  ["F", badgeTones.fail]
+]);
+
 export function Badge({ value }) {
-  return <span className={cn("inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-semibold capitalize", badgeTones[value] ?? "bg-muted text-foreground")}>{value}</span>;
+  return <span className={cn("inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-semibold capitalize", badgeTones[value] ?? gradeTones[value] ?? "bg-muted text-foreground")}>{value}</span>;
 }
 
 export function RecordsLoading({ label = "Loading records" }) {

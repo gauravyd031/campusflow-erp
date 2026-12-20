@@ -5,13 +5,14 @@ import { Avatar, Button, Card, Skeleton } from "../components/ui/primitives.jsx"
 import { useAuth } from "../features/auth/AuthProvider.jsx";
 import { lazy, Suspense } from "react";
 import LoginPage from "../pages/LoginPage.jsx";
-import { destinations } from "./navigation.js";
 
 const DashboardPage = lazy(() => import("../features/analytics/DashboardPage.jsx"));
 const StudentsPage = lazy(() => import("../features/students/StudentsPage.jsx"));
 const StudentProfile = lazy(() => import("../features/students/StudentProfile.jsx"));
 const AdmissionForm = lazy(() => import("../features/students/AdmissionForm.jsx"));
 const AttendancePage = lazy(() => import("../features/attendance/AttendancePage.jsx"));
+const ResultsPage = lazy(() => import("../features/results/ResultsPage.jsx"));
+const ReportsPage = lazy(() => import("../features/reports/ReportsPage.jsx"));
 const FeesPage = lazy(() => import("../features/fees/FeesPage.jsx"));
 const CatalogPage = lazy(() => import("../features/academics/CatalogPage.jsx"));
 
@@ -126,14 +127,8 @@ export default function AppRoutes() {
               <Route path="/faculty" element={load(<CatalogPage key="faculty" faculty />)} />
             </Route>
             <Route path="/forbidden" element={<WorkspaceNotice title="Access denied" message="Your role does not have access to this page." />} />
-            {destinations.filter(({ path }) => ["/results", "/reports"].includes(path)).map((destination) => (
-              <Route key={destination.path} element={<RequireAuth roles={destination.roles} />}>
-                <Route
-                  path={`${destination.path}/*`}
-                  element={<WorkspaceNotice title={destination.label} message="This module will be available in a later phase." />}
-                />
-              </Route>
-            ))}
+            <Route path="/results" element={load(<ResultsPage />)} />
+            <Route path="/reports" element={load(<ReportsPage />)} />
             <Route path="*" element={<WorkspaceNotice title="Page not found" message="Check the address or return to your workspace." />} />
           </Route>
         </Route>

@@ -68,7 +68,9 @@ export function academicList(kind) {
     ]);
     const data = { items, total, page: query.page, limit: query.limit };
     if (kind === "results" && (query.student || req.user.role === "student")) {
-      const all = await Result.find(await academicFilter(req.user, { ...query, semester: undefined, subject: undefined }, kind))
+      const published = await academicFilter(req.user, { ...query, semester: undefined, subject: undefined }, kind);
+      published.$and.push({ publishedAt: trusted({ $lte: new Date(), $ne: null }) });
+      const all = await Result.find(published)
         .select("subject semester gradePoint").populate("subject", "credits");
       data.cgpa = calculateCGPA(all);
       data.semesters = [...new Set(all.map(row => row.semester))].sort((a, b) => a - b)

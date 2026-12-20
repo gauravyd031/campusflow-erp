@@ -27,6 +27,8 @@ const feePaymentSchema = new mongoose.Schema(
       }
     },
 
+    balanceBefore: { type: Number, min: 0, max: MONEY.MAX_AMOUNT, validate: Number.isSafeInteger },
+
     method: {
       type: String,
       enum: PAYMENT_METHODS,
@@ -74,6 +76,15 @@ const feePaymentSchema = new mongoose.Schema(
     }
   },
   schemaOptions
+);
+
+feePaymentSchema.index(
+  { student: 1, structure: 1, balanceBefore: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { balanceBefore: { $type: "number" } },
+    name: "fee_payment_balance_unique"
+  }
 );
 
 feePaymentSchema.index(

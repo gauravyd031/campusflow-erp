@@ -205,7 +205,7 @@ Regular seeding refuses to modify a populated database.
 
 ## Backend Development Server
 
-Available after Phase 2.
+Run the API after installing dependencies, configuring the environment and starting MongoDB.
 
 ```bash
 cd server
@@ -223,6 +223,11 @@ Health endpoint
 ```text
 http://localhost:5000/api/v1/health
 ```
+
+Browser-based authentication requests must send an Origin from `CLIENT_ORIGINS`.
+For local cURL requests to login, refresh or logout, include `-H 'Origin: http://localhost:5173'`.
+
+Run `npm run db:indexes` before deploying Phase 2 to production. The payment balance index prevents concurrent payments from using the same starting balance.
 
 ## Frontend Setup
 
@@ -408,7 +413,7 @@ npm run db:indexes
 ## Implementation Phases
 
 - [x] Phase 1 — Backend configuration, database models and seed data
-- [ ] Phase 2 — REST APIs, authentication, authorization and reporting
+- [x] Phase 2 — REST APIs, authentication, authorization and reporting
 - [ ] Phase 3 — Frontend foundation, visual system and authentication
 - [ ] Phase 4 — Role-specific dashboards
 - [ ] Phase 5 — Students, admissions, faculty and courses

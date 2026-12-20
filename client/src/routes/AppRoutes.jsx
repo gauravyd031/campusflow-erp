@@ -1,11 +1,13 @@
-import { ArrowRight, CircleUserRound } from "lucide-react";
 import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import AppShell from "../components/layout/AppShell.jsx";
 import { ThemeToggle } from "../components/layout/Topbar.jsx";
 import { Avatar, Button, Card, Skeleton } from "../components/ui/primitives.jsx";
 import { useAuth } from "../features/auth/AuthProvider.jsx";
+import { lazy, Suspense } from "react";
 import LoginPage from "../pages/LoginPage.jsx";
 import { destinations } from "./navigation.js";
+
+const DashboardPage = lazy(() => import("../features/analytics/DashboardPage.jsx"));
 
 function WorkspaceSkeleton() {
   return (
@@ -46,24 +48,6 @@ function LoginRoute() {
       <div className="absolute right-4 top-4 z-10"><ThemeToggle /></div>
       <LoginPage onSignIn={signIn} />
     </>
-  );
-}
-
-function WorkspaceHome() {
-  const { user } = useAuth();
-  const today = new Intl.DateTimeFormat(undefined, { dateStyle: "full" }).format(new Date());
-
-  return (
-    <div>
-      <p className="text-sm text-muted-foreground">{today}</p>
-      <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">Welcome, {user.name}</h1>
-      <Card className="mt-7 max-w-xl p-5">
-        <CircleUserRound aria-hidden="true" className="mb-3 text-ring" size={24} />
-        <h2 className="text-lg font-bold">Your account</h2>
-        <p className="mt-1 text-sm text-muted-foreground">View your account details and assigned role.</p>
-        <Button asChild className="mt-4"><Link to="/profile">My profile <ArrowRight size={15} aria-hidden="true" /></Link></Button>
-      </Card>
-    </div>
   );
 }
 
@@ -109,7 +93,7 @@ export default function AppRoutes() {
         <Route path="/login" element={<LoginRoute />} />
         <Route element={<RequireAuth />}>
           <Route element={<AppShell />}>
-            <Route index element={<WorkspaceHome />} />
+            <Route index element={<Suspense fallback={<WorkspaceSkeleton />}><DashboardPage /></Suspense>} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/forbidden" element={<WorkspaceNotice title="Access denied" message="Your role does not have access to this page." />} />
             {destinations.filter(({ path }) => path !== "/" && path !== "/profile").map((destination) => (

@@ -24,7 +24,7 @@ export async function dues(req, res) {
     const balance = calculateFeeBalance({ total: structure.totalAmount, paid, dueDate: structure.dueDate, today });
     return { structure, payments: transactions, ...balance };
   });
-  return send(res, { student: student._id, currency: env.CURRENCY, items });
+  return send(res, { student: student._id, currency: env.CURRENCY, items, payments });
 }
 
 export async function recordPayment(req, res) {

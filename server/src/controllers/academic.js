@@ -27,7 +27,10 @@ export async function academicFilter(user, query, kind) {
 export async function mark(req, res) {
   const { subject, date, entries } = v.attendance.parse(req.body);
   if (date > getCampusDate(new Date(), env.TIMEZONE)) throw new HttpError(400, "Attendance date cannot be in the future");
-  await roster(req.user, subject, entries);
+  const assigned = await roster(req.user, subject, entries, false, { includeStudents: true });
+  if (assigned.students.some((student) => student.admissionDate && student.admissionDate > date)) {
+    throw new HttpError(400, "Attendance cannot predate a student's admission");
+  }
   const operations = entries.map(({ student, status, remarks = "" }) => ({
     updateOne: {
       filter: { student, subject, date },

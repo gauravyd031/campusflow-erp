@@ -87,15 +87,17 @@ function Summary({ items, currency }) {
 function FeeLedger({ data, student, studentName, admin }) {
   const [form, setForm] = useState(null);
   const [receipt, setReceipt] = useState(null);
-  const payments = data.items.flatMap((row) => row.payments.map((payment) => ({ ...payment, semester: row.structure.semester })))
-    .filter((row) => row.receiptNo)
-    .sort((a, b) => b.paidOn.localeCompare(a.paidOn));
+  const semesterByStructure = new Map(data.items.map((row) => [recordId(row.structure), row.structure.semester]));
+  const history = data.payments ?? data.items.flatMap((row) => row.payments);
+  const payments = history.filter((row) => row.receiptNo).map((row) => ({
+    ...row, semester: semesterByStructure.get(recordId(row.structure) ?? row.structure)
+  })).sort((a, b) => b.paidOn.localeCompare(a.paidOn));
 
-  if (!data.items.length) return <EmptyRecords>No active fee structures apply to this account.</EmptyRecords>;
+  if (!data.items.length && !payments.length) return <EmptyRecords>No fee structures or payments apply to this account.</EmptyRecords>;
 
   return (
     <>
-      <Summary items={data.items} currency={data.currency} />
+      {data.items.length > 0 && <Summary items={data.items} currency={data.currency} />}
       <section aria-label="Semester fee statements" className="grid gap-4 md:grid-cols-2">
         {data.items.map((row) => (
           <Card key={recordId(row.structure)} className="p-5">
@@ -119,7 +121,7 @@ function FeeLedger({ data, student, studentName, admin }) {
             <li key={recordId(payment)} className="flex flex-wrap items-center gap-3 py-3">
               <span className="grid size-9 shrink-0 place-items-center rounded-control bg-muted"><Receipt size={17} aria-hidden="true" /></span>
               <div className="min-w-0 flex-1"><p className="font-semibold tabular-nums">{cash(payment.amountPaid, data.currency)}</p>
-                <p className="break-words text-xs text-muted-foreground">{campusDate(payment.paidOn, { dateStyle: "medium" })} · Semester {payment.semester} · {payment.receiptNo}</p>
+                <p className="break-words text-xs text-muted-foreground">{[campusDate(payment.paidOn, { dateStyle: "medium" }), payment.semester && `Semester ${payment.semester}`, payment.receiptNo].filter(Boolean).join(" · ")}</p>
               </div>
               <Button onClick={() => setReceipt(payment)}>View receipt</Button>
             </li>

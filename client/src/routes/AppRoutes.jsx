@@ -12,12 +12,17 @@ const StudentProfile = lazy(() => import("../features/students/StudentProfile.js
 const AdmissionForm = lazy(() => import("../features/students/AdmissionForm.jsx"));
 const AttendancePage = lazy(() => import("../features/attendance/AttendancePage.jsx"));
 const ResultsPage = lazy(() => import("../features/results/ResultsPage.jsx"));
+const UsersPage = lazy(() => import("../features/users/UsersPage.jsx"));
 const ReportsPage = lazy(() => import("../features/reports/ReportsPage.jsx"));
 const FeesPage = lazy(() => import("../features/fees/FeesPage.jsx"));
 const CatalogPage = lazy(() => import("../features/academics/CatalogPage.jsx"));
 
 function load(element) {
   return <Suspense fallback={<WorkspaceSkeleton />}>{element}</Suspense>;
+}
+
+function isWorkspacePath(path) {
+  return typeof path === "string" && path.length <= 256 && /^\/(?:[a-zA-Z0-9-]+\/)*[a-zA-Z0-9-]*$/.test(path);
 }
 
 function WorkspaceSkeleton() {
@@ -50,7 +55,7 @@ function LoginRoute() {
   if (user) {
     const from = state?.from;
     const path = from?.pathname;
-    const validPath = typeof path === "string" && path.startsWith("/") && !path.startsWith("//") && !path.includes("\\") && path !== "/login";
+    const validPath = isWorkspacePath(path) && path !== "/login";
     return <Navigate to={validPath ? { pathname: path, search: from.search, hash: from.hash } : "/"} replace />;
   }
 
@@ -103,6 +108,12 @@ function WorkspaceNotice({ title, message }) {
 }
 
 export default function AppRoutes() {
+  if (!isWorkspacePath(window.location.pathname)) {
+    return <main className="mx-auto max-w-xl p-6"><Card className="p-6">
+      <h1 className="text-2xl font-extrabold">Page not found</h1>
+      <Button asChild className="mt-4"><a href="/">Back to workspace</a></Button>
+    </Card></main>;
+  }
   return (
     <BrowserRouter>
       <Routes>
@@ -124,6 +135,7 @@ export default function AppRoutes() {
               <Route path="/students/:id/edit" element={load(<StudentProfile edit />)} />
               <Route path="/admissions" element={load(<StudentsPage key="admissions" admissions />)} />
               <Route path="/admissions/new" element={load(<AdmissionForm />)} />
+              <Route path="/users" element={load(<UsersPage />)} />
               <Route path="/faculty" element={load(<CatalogPage key="faculty" faculty />)} />
             </Route>
             <Route path="/forbidden" element={<WorkspaceNotice title="Access denied" message="Your role does not have access to this page." />} />

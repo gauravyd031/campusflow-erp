@@ -98,7 +98,7 @@ const environmentSchema = z
 
     JWT_REFRESH_EXPIRES_IN: durationSchema.default("7d"),
 
-    COOKIE_SECURE: booleanString.default("false"),
+    COOKIE_SECURE: booleanString.default(false),
 
     COOKIE_SAME_SITE: z
       .enum(["strict", "lax", "none"])
@@ -140,7 +140,7 @@ const environmentSchema = z
 
     TIMEZONE: timeZoneSchema.default("Asia/Kolkata"),
 
-    SEED_ENABLED: booleanString.default("false"),
+    SEED_ENABLED: booleanString.default(false),
 
     SEED_PASSWORD: z.string().default(""),
 

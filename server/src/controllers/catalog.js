@@ -63,6 +63,12 @@ export async function createStudent(req, res) {
 export async function updateStudent(req, res) {
   const student = await scopedStudent(req);
   const input = v.student.omit({ user: true }).partial().parse(req.body);
+  const courseChanged = input.course && input.course.toLowerCase() !== String(student.course);
+  const semesterReversed = input.semester != null && input.semester < student.semester;
+  if (courseChanged || semesterReversed) {
+    const references = await Promise.all([Attendance, Result, FeePayment].map((model) => model.exists({ student: student._id })));
+    if (references.some(Boolean)) throw new HttpError(409, "Cannot change course or move to an earlier semester while academic or financial records exist");
+  }
   student.set(input);
   await checkCourse(student.course, student.semester);
   await student.save();

@@ -30,7 +30,7 @@ export async function requireRecord(query) {
   return document;
 }
 
-export async function roster(user, subjectId, entries, historical = false) {
+export async function roster(user, subjectId, entries, historical = false, { includeStudents = false } = {}) {
   const visibility = await scope(user);
   const subject = await requireRecord(Subject.findOne({ $and: [visibility.subjects, { _id: subjectId, isActive: true }] }));
   const students = await Student.find({
@@ -40,5 +40,5 @@ export async function roster(user, subjectId, entries, historical = false) {
     admissionStatus: "approved"
   });
   if (students.length !== entries.length) throw new HttpError(400, "Students must belong to the selected class");
-  return subject;
+  return includeStudents ? { subject, students } : subject;
 }

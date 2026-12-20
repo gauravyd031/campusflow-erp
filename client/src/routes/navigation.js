@@ -1,4 +1,4 @@
-import { BookOpen, CalendarCheck, ChartNoAxesCombined, ClipboardList, FileBarChart, GraduationCap, LayoutDashboard, UserRound, Users, Wallet } from "lucide-react";
+import { BookOpen, CalendarCheck, ChartNoAxesCombined, ClipboardList, FileBarChart, GraduationCap, LayoutDashboard, ShieldCheck, UserRound, Users, Wallet } from "lucide-react";
 
 const everyone = ["admin", "faculty", "student"];
 
@@ -12,6 +12,7 @@ export const destinations = [
   { path: "/fees", label: "Fees", icon: Wallet, group: "Records", roles: ["admin", "student"] },
   { path: "/results", label: "Results", icon: ChartNoAxesCombined, group: "Records", roles: everyone },
   { path: "/reports", label: "Reports", icon: FileBarChart, group: "Records", roles: everyone },
+  { path: "/users", label: "User accounts", icon: ShieldCheck, group: "Account", roles: ["admin"] },
   { path: "/profile", label: "My profile", icon: UserRound, group: "Account", roles: everyone }
 ];
 

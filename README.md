@@ -137,7 +137,7 @@ Set `MONGODB_URI` in `server/.env` to the Atlas connection string, including the
 
 Configure network access for the application host.
 
-## Phase 1 Commands
+## Development Database Commands
 
 Run these commands from `erp/server`.
 
@@ -227,7 +227,7 @@ http://localhost:5000/api/v1/health
 Browser-based authentication requests must send an Origin from `CLIENT_ORIGINS`.
 For local cURL requests to login, refresh or logout, include `-H 'Origin: http://localhost:5173'`.
 
-Run `npm run db:indexes` before deploying Phase 2 to production. The payment balance index prevents concurrent payments from using the same starting balance.
+Run `npm run db:indexes` before deploying to production. The payment balance index prevents concurrent payments from using the same starting balance.
 
 ## Frontend Setup
 
@@ -413,6 +413,10 @@ Run database index creation as a deployment step.
 npm run db:indexes
 ```
 
+## Integration and deployment
+
+See [integration checks, exact run commands and known limitations](INTEGRATION.md).
+
 ## Implementation Phases
 
 - [x] Phase 1 — Backend configuration, database models and seed data
@@ -422,4 +426,4 @@ npm run db:indexes
 - [x] Phase 5 — Students, admissions, faculty and courses
 - [x] Phase 6 — Attendance and fees
 - [x] Phase 7 — Results and reports
-- [ ] Phase 8 — Integration and final verification
+- [x] Phase 8 — Integration and final verification

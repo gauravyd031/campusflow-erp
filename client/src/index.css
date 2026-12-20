@@ -1,0 +1,133 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 248 249 252;
+    --foreground: 24 26 47;
+    --card: 255 255 255;
+    --muted: 239 237 251;
+    --muted-foreground: 88 91 118;
+    --border: 225 225 239;
+    --ring: 79 70 229;
+    --primary: 79 70 229;
+    --primary-end: 124 58 237;
+    --primary-foreground: 255 255 255;
+    --accent: 245 158 11;
+    --accent-foreground: 44 25 0;
+    --success: 16 185 129;
+    --warning: 245 158 11;
+    --danger: 239 68 68;
+    --info: 14 165 233;
+    --danger-text: 172 28 35;
+    --radius-card: 16px;
+    --radius-control: 12px;
+    --shadow-card: 0 1px 2px rgb(32 26 73 / 0.04), 0 10px 30px rgb(32 26 73 / 0.06);
+    --shadow-raised: 0 8px 22px rgb(41 30 108 / 0.10), 0 22px 65px rgb(41 30 108 / 0.12);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: 11 13 23;
+    --foreground: 243 242 255;
+    --card: 18 21 42;
+    --muted: 29 31 58;
+    --muted-foreground: 169 172 202;
+    --border: 48 51 77;
+    --ring: 165 155 255;
+    --danger-text: 255 168 173;
+    --shadow-card: 0 1px 0 rgb(255 255 255 / 0.08), 0 12px 35px rgb(0 0 0 / 0.25);
+    --shadow-raised: 0 12px 44px rgb(0 0 0 / 0.48), 0 0 48px rgb(79 70 229 / 0.13);
+  }
+
+  body {
+    @apply m-0 min-w-[320px] bg-background font-sans text-foreground antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-ring;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+}
+
+@layer components {
+  .login-campus {
+    background:
+      radial-gradient(ellipse at 80% 18%, rgb(124 58 237 / 0.65), transparent 50%),
+      radial-gradient(ellipse at 15% 90%, rgb(79 70 229 / 0.8), transparent 53%),
+      linear-gradient(145deg, #17123b, #261658 52%, #171333);
+  }
+
+  .login-mesh {
+    background:
+      radial-gradient(circle at 72% 65%, rgb(245 158 11 / 0.24), transparent 25%),
+      radial-gradient(circle at 31% 25%, rgb(161 139 255 / 0.36), transparent 47%);
+    animation: login-mesh-shift 14s ease-in-out infinite alternate;
+  }
+
+  .login-grid {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.065) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.065) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse at center, black 10%, transparent 76%);
+  }
+
+  .login-glass {
+    @apply rounded-card border border-white/25 bg-white/10 shadow-raised backdrop-blur-xl;
+  }
+
+  .login-control {
+    @apply h-12 w-full rounded-control border border-input bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-offset-2;
+  }
+
+  .login-error {
+    color: rgb(var(--danger-text));
+  }
+}
+
+@keyframes login-mesh-shift {
+  from { transform: translate3d(-4%, -3%, 0) scale(1); }
+  to { transform: translate3d(6%, 5%, 0) scale(1.13); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-mesh {
+    animation: none;
+  }
+}
+
+@layer components {
+  .command-list [cmdk-group-heading] {
+    @apply px-3 pb-1 pt-3 text-xs font-semibold text-muted-foreground;
+  }
+
+  .command-list [cmdk-item] {
+    @apply flex min-h-10 cursor-pointer items-center gap-3 rounded-control px-3 text-sm;
+  }
+
+  .command-list [cmdk-item][data-selected="true"] {
+    @apply bg-muted text-foreground;
+  }
+}
+
+@keyframes drawer-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes palette-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

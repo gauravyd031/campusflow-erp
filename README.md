@@ -231,7 +231,7 @@ Run `npm run db:indexes` before deploying Phase 2 to production. The payment bal
 
 ## Frontend Setup
 
-Available after Phase 3.
+With the API running, install the client dependencies and start Vite.
 
 ```bash
 cd client
@@ -239,6 +239,8 @@ npm install
 cp .env.example .env
 npm run dev
 ```
+
+Demo account chips are available in Vite development mode. Set `VITE_DEMO_PASSWORD` only in your local client environment to autofill the password printed by the server seed script.
 
 Frontend URL
 
@@ -265,7 +267,7 @@ npm ci
 npm run build
 ```
 
-Serve the generated `client/dist` directory through a web server configured for SPA history fallback.
+Serve the generated `client/dist` directory through a web server configured for SPA history fallback. Proxy `/api/v1` to the API or set `VITE_API_URL` to the API base URL before building.
 
 Commit the generated package lockfiles to version control after installing dependencies.
 
@@ -414,7 +416,7 @@ npm run db:indexes
 
 - [x] Phase 1 — Backend configuration, database models and seed data
 - [x] Phase 2 — REST APIs, authentication, authorization and reporting
-- [ ] Phase 3 — Frontend foundation, visual system and authentication
+- [x] Phase 3 — Frontend foundation, visual system and authentication
 - [ ] Phase 4 — Role-specific dashboards
 - [ ] Phase 5 — Students, admissions, faculty and courses
 - [ ] Phase 6 — Attendance and fees

@@ -8,6 +8,14 @@ import LoginPage from "../pages/LoginPage.jsx";
 import { destinations } from "./navigation.js";
 
 const DashboardPage = lazy(() => import("../features/analytics/DashboardPage.jsx"));
+const StudentsPage = lazy(() => import("../features/students/StudentsPage.jsx"));
+const StudentProfile = lazy(() => import("../features/students/StudentProfile.jsx"));
+const AdmissionForm = lazy(() => import("../features/students/AdmissionForm.jsx"));
+const CatalogPage = lazy(() => import("../features/academics/CatalogPage.jsx"));
+
+function load(element) {
+  return <Suspense fallback={<WorkspaceSkeleton />}>{element}</Suspense>;
+}
 
 function WorkspaceSkeleton() {
   return (
@@ -49,6 +57,11 @@ function LoginRoute() {
       <LoginPage onSignIn={signIn} />
     </>
   );
+}
+
+function AccountProfile() {
+  const { user } = useAuth();
+  return user.role === "student" ? load(<StudentProfile />) : <Profile />;
 }
 
 function Profile() {
@@ -94,9 +107,20 @@ export default function AppRoutes() {
         <Route element={<RequireAuth />}>
           <Route element={<AppShell />}>
             <Route index element={<Suspense fallback={<WorkspaceSkeleton />}><DashboardPage /></Suspense>} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/profile" element={<AccountProfile />} />
+            <Route element={<RequireAuth roles={["admin", "faculty"]} />}>
+              <Route path="/students" element={load(<StudentsPage />)} />
+              <Route path="/students/:id" element={load(<StudentProfile />)} />
+              <Route path="/courses" element={load(<CatalogPage />)} />
+            </Route>
+            <Route element={<RequireAuth roles={["admin"]} />}>
+              <Route path="/students/:id/edit" element={load(<StudentProfile edit />)} />
+              <Route path="/admissions" element={load(<StudentsPage key="admissions" admissions />)} />
+              <Route path="/admissions/new" element={load(<AdmissionForm />)} />
+              <Route path="/faculty" element={load(<CatalogPage key="faculty" faculty />)} />
+            </Route>
             <Route path="/forbidden" element={<WorkspaceNotice title="Access denied" message="Your role does not have access to this page." />} />
-            {destinations.filter(({ path }) => path !== "/" && path !== "/profile").map((destination) => (
+            {destinations.filter(({ path }) => ["/attendance", "/fees", "/results", "/reports"].includes(path)).map((destination) => (
               <Route key={destination.path} element={<RequireAuth roles={destination.roles} />}>
                 <Route
                   path={`${destination.path}/*`}

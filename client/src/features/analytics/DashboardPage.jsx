@@ -60,27 +60,32 @@ function MetricCard({ metric, index }) {
       transition={{ delay: reduceMotion ? 0 : index * 0.045, duration: reduceMotion ? 0 : 0.24 }}
       className="min-w-0"
     >
-      <Card className="h-full p-4 transition-shadow hover:shadow-raised motion-safe:transition-all motion-safe:hover:-translate-y-0.5 sm:p-5">
-        <div className="flex items-center justify-between gap-2">
-          <span className={cn("grid size-10 shrink-0 place-items-center rounded-control", metricTones.get(Icon) ?? "tone-info")}><Icon size={18} aria-hidden="true" /></span>
-          {metric.change != null && metric.change !== 0 && (
-            <span
-              title="Attendance difference between the two halves of the current period"
-              className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-xs font-bold tabular-nums"
-            >
-              <Trend aria-hidden="true" size={13} />
-              <span className="sr-only">Attendance change </span>{metric.change > 0 ? "+" : ""}{metric.change} pp
-            </span>
-          )}
+      <Card className={cn(
+        "workspace-metric flex h-full flex-col p-4 shadow-none motion-safe:transition-all motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-card sm:p-5",
+        metric.featured && "workspace-metric-featured"
+      )}>
+        <div className="flex items-center gap-2.5">
+          <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg", metricTones.get(Icon) ?? "tone-info")}><Icon size={16} aria-hidden="true" /></span>
+          <p className="min-w-0 text-sm font-semibold leading-snug text-muted-foreground">{metric.label}</p>
         </div>
-        <p className="mb-1 mt-4 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">{metric.label}</p>
-        <div className="flex min-w-0 items-center justify-between gap-2">
-          <p className="min-w-0 break-words font-heading text-[clamp(1.3rem,2vw,1.85rem)] font-extrabold leading-tight tabular-nums">
+        <div className="mb-3 mt-4 flex min-w-0 flex-wrap items-end justify-between gap-x-1">
+          <p className="min-w-0 break-words font-heading text-[clamp(1.45rem,2.6vw,2.05rem)] font-bold leading-tight tracking-tight tabular-nums">
             <AnimatedValue value={metric.value} format={format} />
           </p>
           {metric.series && <Sparkline rows={metric.series} dataKey={metric.seriesKey ?? "total"} />}
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">{metric.detail}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-t border-border pt-2.5">
+          <p className="text-xs leading-relaxed text-muted-foreground">{metric.detail}</p>
+          {metric.change != null && metric.change !== 0 && (
+            <span
+              title="Attendance difference between the two halves of the current period"
+              className="tone-info inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums"
+            >
+              <Trend aria-hidden="true" size={12} />
+              <span className="sr-only">Attendance change </span>{metric.change > 0 ? "+" : ""}{metric.change} pp
+            </span>
+          )}
+        </div>
       </Card>
     </motion.div>
   );
@@ -91,7 +96,7 @@ const integer = (value) => number(Math.round(value));
 function getMetrics(role, data) {
   const { overview, attendance, financial, results, dues, subjects } = data;
   const attendanceMetric = {
-    label: "Attendance", icon: CalendarCheck, value: overview.attendancePercentage,
+    label: "Attendance", icon: CalendarCheck, featured: true, value: overview.attendancePercentage,
     format: percentage, detail: "Present and late · last 3 months", series: attendance,
     seriesKey: "percentage", change: attendanceChange(attendance)
   };
@@ -269,7 +274,7 @@ export default function DashboardPage() {
         </div>
         <div className="mt-5 flex flex-wrap gap-2 sm:mt-0">
           <Button size="icon" aria-label="Refresh dashboard" title="Refresh dashboard" disabled={query.isFetching} onClick={() => query.refetch()}><RefreshCw size={16} aria-hidden="true" /></Button>
-          <Button asChild className="border-0 bg-accent text-accent-foreground hover:bg-accent/90"><Link to={primaryPath}><PrimaryIcon size={17} aria-hidden="true" />{primaryLabel}</Link></Button>
+          <Button asChild className="workspace-highlight border-0"><Link to={primaryPath}><PrimaryIcon size={17} aria-hidden="true" />{primaryLabel}</Link></Button>
         </div>
       </header>
 

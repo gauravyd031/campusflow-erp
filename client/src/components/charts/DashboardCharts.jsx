@@ -35,7 +35,7 @@ function ChartFrame({ title, subtitle, children }) {
   const id = useId();
 
   return (
-    <Card className="h-full min-w-0 p-5 sm:p-6">
+    <Card className="workspace-chart h-full min-w-0 p-5 shadow-none sm:p-6">
       <figure aria-labelledby={id}>
         <figcaption className="mb-5">
           <h2 id={id} className="text-lg font-extrabold">{title}</h2>
@@ -66,6 +66,7 @@ function ChartData({ rows, valueKey, format }) {
 export function SeriesChart({ type, title, subtitle, rows, currency }) {
   const reduceMotion = useReducedMotion();
   const fillId = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const barsId = `${fillId}-bars`;
   const Panel = { attendance: AreaChart, fees: BarChart, admissions: LineChart }[type];
   const key = type === "attendance" ? "percentage" : "total";
   const formatter = type === "attendance" ? (value) => `${number(value)}%`
@@ -81,8 +82,12 @@ export function SeriesChart({ type, title, subtitle, rows, currency }) {
               <Panel data={rows} margin={{ top: 7, right: 6, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id={fillId} x1="0" x2="0" y1="0" y2="1">
-                    <stop stopColor={attendanceColor} stopOpacity={0.34} />
+                    <stop stopColor="rgb(var(--chart-fill))" stopOpacity={0.34} />
                     <stop offset="100%" stopColor={attendanceColor} stopOpacity={0.01} />
+                  </linearGradient>
+                  <linearGradient id={barsId} x1="0" x2="0" y1="0" y2="1">
+                    <stop stopColor={feeColor} />
+                    <stop offset="100%" stopColor="rgb(var(--chart-bar-end))" stopOpacity={0.65} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid vertical={false} stroke={grid} strokeDasharray="4 5" />
@@ -98,7 +103,7 @@ export function SeriesChart({ type, title, subtitle, rows, currency }) {
                 />
                 <Tooltip contentStyle={tooltip} labelFormatter={periodLabel} formatter={(value) => [formatter(value), title]} />
                 {type === "attendance" && <Area dataKey={key} type="monotone" stroke={attendanceColor} strokeWidth={2.5} fill={`url(#${fillId})`} isAnimationActive={!reduceMotion} />}
-                {type === "fees" && <Bar dataKey={key} fill={feeColor} radius={[6, 6, 0, 0]} maxBarSize={42} isAnimationActive={!reduceMotion} />}
+                {type === "fees" && <Bar dataKey={key} fill={`url(#${barsId})`} radius={[6, 6, 0, 0]} maxBarSize={42} isAnimationActive={!reduceMotion} />}
                 {type === "admissions" && <Line dataKey={key} type="monotone" stroke={admissionsColor} strokeWidth={2.5} dot={{ r: 3 }} isAnimationActive={!reduceMotion} />}
               </Panel>
             </ResponsiveContainer>

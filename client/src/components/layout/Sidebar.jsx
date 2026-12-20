@@ -24,9 +24,9 @@ function SidebarLinks({ role, collapsed, onNavigate }) {
                 aria-label={collapsed ? label : undefined}
                 onClick={onNavigate}
                 className={({ isActive }) => cn(
-                  "relative flex min-h-11 items-center gap-3 rounded-control px-3 text-sm font-semibold hover:bg-muted",
+                  "relative flex min-h-11 items-center gap-3 rounded-control px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground",
                   collapsed && "justify-center px-2",
-                  isActive && "bg-brand text-primary-foreground shadow-card ring-1 ring-inset ring-white/15 hover:bg-brand"
+                  isActive && "workspace-nav-active font-semibold"
                 )}
               >
                 <Icon aria-hidden="true" size={18} className="shrink-0" />
@@ -70,7 +70,7 @@ export default function Sidebar({ role, collapsed, setCollapsed, open, setOpen }
         initial={false}
         animate={{ width: collapsed ? 76 : 246 }}
         transition={{ duration: reducedMotion ? 0 : 0.2 }}
-        className="sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r border-border bg-card md:flex"
+        className="sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden workspace-rail border-r border-border md:flex"
       >
         <header className="px-[18px] pb-3 pt-5"><Brand collapsed={collapsed} /></header>
         <SidebarLinks role={role} collapsed={collapsed} />
@@ -84,7 +84,7 @@ export default function Sidebar({ role, collapsed, setCollapsed, open, setOpen }
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-40 bg-black/45 backdrop-blur-sm md:hidden" />
-          <Dialog.Content className="fixed inset-y-0 left-0 z-50 flex w-[min(85vw,19rem)] flex-col border-r border-border bg-card shadow-raised motion-safe:animate-[drawer-in_180ms_ease-out] md:hidden">
+          <Dialog.Content className="fixed inset-y-0 left-0 z-50 flex w-[min(85vw,19rem)] flex-col workspace-rail border-r border-border shadow-raised motion-safe:animate-[drawer-in_180ms_ease-out] md:hidden">
             <Dialog.Title className="sr-only">Main navigation</Dialog.Title>
             <Dialog.Description className="sr-only">Navigate the CampusFlow workspace.</Dialog.Description>
             <div className="flex items-center justify-between p-4">

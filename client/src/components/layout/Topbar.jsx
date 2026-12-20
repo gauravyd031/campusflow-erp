@@ -36,7 +36,7 @@ export default function Topbar({ onOpenNav, onOpenSearch }) {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-1 border-b border-border bg-background/95 px-2 backdrop-blur-xl sm:gap-2 sm:px-5 lg:gap-3">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-1 border-b border-border bg-background/85 px-2 backdrop-blur-xl sm:gap-2 sm:px-5 lg:gap-3">
       <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open navigation" onClick={onOpenNav}><Menu size={20} aria-hidden="true" /></Button>
       <nav aria-label="Breadcrumb" className="mr-auto flex min-w-0 items-center gap-2 text-sm">
         {section && current && (

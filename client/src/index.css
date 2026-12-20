@@ -7,93 +7,114 @@
 @layer base {
   :root {
     color-scheme: light;
-    --background: 246 245 239;
-    --foreground: 24 50 61;
-    --card: 255 254 251;
-    --muted: 232 239 236;
-    --muted-foreground: 82 102 106;
-    --border: 212 223 218;
-    --input: 118 137 134;
-    --ring: 23 108 99;
-    --primary: 36 76 104;
-    --primary-end: 20 102 93;
-    --primary-foreground: 255 255 255;
-    --accent: 236 185 109;
-    --accent-foreground: 58 39 13;
-    --success: 25 115 84;
-    --warning: 151 96 25;
+    --background: 245 241 231;
+    --foreground: 41 39 33;
+    --card: 255 253 250;
+    --muted: 241 235 222;
+    --muted-foreground: 99 91 75;
+    --border: 229 220 205;
+    --input: 148 131 110;
+    --ring: 146 96 24;
+    --primary: 58 52 43;
+    --primary-end: 81 66 46;
+    --primary-foreground: 255 252 245;
+    --accent: 242 196 84;
+    --accent-foreground: 51 38 7;
+    --success: 38 113 93;
+    --warning: 148 98 28;
     --danger: 172 68 72;
-    --info: 47 103 135;
-    --success-soft: 225 241 231;
-    --success-ink: 32 90 70;
-    --warning-soft: 249 236 212;
-    --warning-ink: 117 71 15;
-    --danger-soft: 248 231 230;
-    --danger-ink: 147 50 56;
-    --info-soft: 230 239 245;
-    --info-ink: 49 90 115;
-    --chart-attendance: 22 117 106;
-    --chart-finance: 150 97 24;
-    --chart-admissions: 53 108 154;
-    --chart-grade-1: 20 102 93;
-    --chart-grade-2: 56 145 122;
-    --chart-grade-3: 67 111 150;
-    --chart-grade-4: 104 124 160;
-    --chart-grade-5: 147 114 76;
-    --chart-grade-6: 177 124 37;
-    --chart-grade-7: 157 95 96;
-    --chart-grade-8: 165 66 73;
-    --campus-navy: 20 45 62;
-    --campus-teal: 28 91 88;
-    --campus-mist: 216 233 227;
-    --campus-sage: 157 220 201;
-    --campus-gold: 244 203 135;
+    --info: 59 99 136;
+    --success-soft: 233 241 233;
+    --success-ink: 37 88 64;
+    --warning-soft: 250 236 202;
+    --warning-ink: 113 72 24;
+    --danger-soft: 248 231 228;
+    --danger-ink: 140 53 55;
+    --info-soft: 232 237 244;
+    --info-ink: 53 87 121;
+    --chart-attendance: 140 91 20;
+    --chart-finance: 154 105 35;
+    --chart-admissions: 59 98 138;
+    --chart-grade-1: 74 107 82;
+    --chart-grade-2: 108 129 87;
+    --chart-grade-3: 72 111 146;
+    --chart-grade-4: 111 117 146;
+    --chart-grade-5: 139 100 61;
+    --chart-grade-6: 182 122 31;
+    --chart-grade-7: 156 97 101;
+    --chart-grade-8: 167 70 72;
+    --campus-navy: 42 40 35;
+    --campus-teal: 93 73 49;
+    --campus-mist: 244 237 221;
+    --campus-sage: 201 209 187;
+    --campus-gold: 246 208 113;
     --radius-card: 16px;
     --radius-control: 12px;
-    --shadow-card: 0 1px 2px rgb(20 45 62 / 0.04), 0 8px 22px rgb(20 45 62 / 0.055);
-    --shadow-raised: 0 8px 24px rgb(20 45 62 / 0.12), 0 22px 60px rgb(20 45 62 / 0.11);
+    --shell: 249 245 235;
+    --active-soft: 244 231 201;
+    --active-ink: 98 68 20;
+    --active-edge: 152 99 28;
+    --feature-halo: 234 183 72;
+    --metric-edge: 209 163 81;
+    --chart-fill: 233 184 66;
+    --chart-bar-end: 223 173 80;
+    --shadow-card: 0 1px 2px rgb(54 42 21 / 0.04), 0 8px 22px rgb(54 42 21 / 0.055);
+    --shadow-raised: 0 8px 24px rgb(54 42 21 / 0.12), 0 22px 60px rgb(54 42 21 / 0.11);
   }
 
   .dark {
     color-scheme: dark;
-    --background: 16 29 37;
-    --foreground: 236 244 241;
-    --card: 24 42 51;
-    --muted: 35 58 66;
-    --muted-foreground: 179 200 201;
-    --border: 56 81 91;
-    --input: 104 137 147;
-    --ring: 136 217 198;
-    --primary: 43 88 115;
-    --primary-end: 26 106 97;
-    --primary-foreground: 255 255 255;
-    --accent: 240 193 131;
-    --accent-foreground: 54 36 12;
-    --success: 133 202 169;
-    --warning: 240 187 115;
-    --danger: 240 160 156;
-    --info: 146 187 218;
-    --success-soft: 34 70 59;
-    --success-ink: 171 227 200;
-    --warning-soft: 73 59 38;
-    --warning-ink: 244 204 140;
-    --danger-soft: 76 51 58;
-    --danger-ink: 246 184 182;
-    --info-soft: 40 63 83;
-    --info-ink: 179 215 239;
-    --chart-attendance: 118 204 184;
-    --chart-finance: 233 184 118;
-    --chart-admissions: 145 189 229;
-    --chart-grade-1: 108 198 175;
-    --chart-grade-2: 160 211 164;
-    --chart-grade-3: 135 175 230;
-    --chart-grade-4: 172 175 220;
-    --chart-grade-5: 212 171 130;
-    --chart-grade-6: 233 188 104;
-    --chart-grade-7: 215 144 148;
-    --chart-grade-8: 237 119 125;
+    --background: 16 17 20;
+    --foreground: 244 245 247;
+    --card: 24 26 31;
+    --muted: 34 38 45;
+    --muted-foreground: 177 186 197;
+    --border: 49 55 66;
+    --input: 104 117 134;
+    --ring: 128 205 255;
+    --primary: 35 71 106;
+    --primary-end: 44 88 122;
+    --primary-foreground: 245 250 255;
+    --accent: 144 213 252;
+    --accent-foreground: 14 45 65;
+    --success: 145 207 179;
+    --warning: 237 185 116;
+    --danger: 238 163 165;
+    --info: 158 205 245;
+    --success-soft: 33 56 48;
+    --success-ink: 162 222 195;
+    --warning-soft: 59 51 36;
+    --warning-ink: 240 207 145;
+    --danger-soft: 68 48 54;
+    --danger-ink: 242 178 182;
+    --info-soft: 36 54 71;
+    --info-ink: 175 216 249;
+    --chart-attendance: 135 214 251;
+    --chart-finance: 125 175 241;
+    --chart-admissions: 179 164 242;
+    --chart-grade-1: 117 197 234;
+    --chart-grade-2: 127 157 234;
+    --chart-grade-3: 170 159 222;
+    --chart-grade-4: 130 201 176;
+    --chart-grade-5: 210 188 134;
+    --chart-grade-6: 230 168 112;
+    --chart-grade-7: 215 152 174;
+    --chart-grade-8: 232 134 142;
+    --campus-navy: 20 24 32;
+    --campus-teal: 35 59 80;
+    --campus-mist: 219 234 246;
+    --campus-sage: 164 214 240;
+    --campus-gold: 233 200 140;
+    --shell: 20 22 26;
+    --active-soft: 35 52 67;
+    --active-ink: 193 229 254;
+    --active-edge: 129 201 244;
+    --feature-halo: 97 185 237;
+    --metric-edge: 103 166 214;
+    --chart-fill: 82 159 204;
+    --chart-bar-end: 79 114 173;
     --shadow-card: 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 32px rgb(0 0 0 / 0.21);
-    --shadow-raised: 0 12px 48px rgb(0 0 0 / 0.43), 0 0 34px rgb(49 132 120 / 0.12);
+    --shadow-raised: 0 12px 48px rgb(0 0 0 / 0.43), 0 0 34px rgb(65 133 181 / 0.12);
   }
 
   body {
@@ -116,9 +137,9 @@
 @layer components {
   .login-campus {
     background:
-      radial-gradient(ellipse at 88% 14%, rgb(var(--campus-teal) / 0.95), transparent 59%),
-      radial-gradient(ellipse at 14% 95%, rgb(var(--primary) / 0.8), transparent 58%),
-      linear-gradient(145deg, rgb(var(--campus-navy)), rgb(21 54 66) 53%, rgb(16 40 52));
+      radial-gradient(ellipse at 88% 15%, rgb(var(--campus-teal) / 0.95), transparent 62%),
+      radial-gradient(ellipse at 10% 95%, rgb(var(--feature-halo) / 0.18), transparent 52%),
+      linear-gradient(145deg, rgb(var(--campus-navy)), rgb(var(--primary)) 64%, rgb(var(--campus-navy)));
   }
 
   .login-mesh {
@@ -151,9 +172,61 @@
 
   .campus-hero {
     background:
-      radial-gradient(ellipse at 96% 4%, rgb(var(--chart-attendance) / 0.13), transparent 56%),
-      radial-gradient(ellipse at 74% 120%, rgb(var(--accent) / 0.22), transparent 54%),
+      radial-gradient(ellipse at 96% -20%, rgb(var(--feature-halo) / 0.23), transparent 64%),
+      linear-gradient(140deg, rgb(var(--card)), rgb(var(--shell)));
+  }
+
+  .campus-hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background:
+      radial-gradient(ellipse at 96% -25%, transparent 48%, rgb(var(--active-edge) / 0.14) 48.3%, transparent 48.8%),
+      radial-gradient(ellipse at 96% -25%, transparent 62%, rgb(var(--active-edge) / 0.10) 62.3%, transparent 62.8%);
+    mask-image: linear-gradient(to right, transparent 40%, black);
+  }
+
+  .workspace-rail {
+    background-color: rgb(var(--shell));
+  }
+
+  .workspace-nav-active {
+    color: rgb(var(--active-ink));
+    background: linear-gradient(105deg, rgb(var(--active-soft)), rgb(var(--active-soft) / 0.58));
+    box-shadow: inset 2px 0 rgb(var(--active-edge));
+  }
+
+  .workspace-nav-active:hover {
+    background-color: rgb(var(--active-soft));
+  }
+
+  .workspace-metric {
+    background:
+      linear-gradient(155deg, rgb(var(--card)) 35%, rgb(var(--shell)));
+  }
+
+  .workspace-metric-featured {
+    border-color: rgb(var(--metric-edge) / 0.65);
+    background:
+      radial-gradient(ellipse at 100% 0, rgb(var(--feature-halo) / 0.21), transparent 70%),
       rgb(var(--card));
+  }
+
+  .workspace-chart {
+    background:
+      radial-gradient(ellipse at 50% 112%, rgb(var(--feature-halo) / 0.085), transparent 64%),
+      rgb(var(--card));
+  }
+
+  .workspace-highlight {
+    color: rgb(var(--accent-foreground));
+    background: linear-gradient(130deg, rgb(var(--accent)), rgb(var(--accent) / 0.88));
+  }
+
+  .workspace-highlight:hover {
+    box-shadow: 0 4px 18px rgb(var(--feature-halo) / 0.22);
   }
 
   .login-control {

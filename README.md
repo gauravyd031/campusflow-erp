@@ -308,6 +308,7 @@ Commit the generated package lockfiles to version control after installing depen
 |---|---|
 | VITE_API_URL | REST API base URL |
 | VITE_APP_NAME | Application display name |
+| VITE_CAMPUS_TIMEZONE | Campus time zone for attendance date selection |
 
 ## Roles and Permissions
 
@@ -419,6 +420,6 @@ npm run db:indexes
 - [x] Phase 3 — Frontend foundation, visual system and authentication
 - [x] Phase 4 — Role-specific dashboards
 - [x] Phase 5 — Students, admissions, faculty and courses
-- [ ] Phase 6 — Attendance and fees
+- [x] Phase 6 — Attendance and fees
 - [ ] Phase 7 — Results and reports
 - [ ] Phase 8 — Integration and final verification

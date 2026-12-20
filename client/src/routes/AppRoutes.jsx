@@ -11,6 +11,8 @@ const DashboardPage = lazy(() => import("../features/analytics/DashboardPage.jsx
 const StudentsPage = lazy(() => import("../features/students/StudentsPage.jsx"));
 const StudentProfile = lazy(() => import("../features/students/StudentProfile.jsx"));
 const AdmissionForm = lazy(() => import("../features/students/AdmissionForm.jsx"));
+const AttendancePage = lazy(() => import("../features/attendance/AttendancePage.jsx"));
+const FeesPage = lazy(() => import("../features/fees/FeesPage.jsx"));
 const CatalogPage = lazy(() => import("../features/academics/CatalogPage.jsx"));
 
 function load(element) {
@@ -108,6 +110,10 @@ export default function AppRoutes() {
           <Route element={<AppShell />}>
             <Route index element={<Suspense fallback={<WorkspaceSkeleton />}><DashboardPage /></Suspense>} />
             <Route path="/profile" element={<AccountProfile />} />
+            <Route path="/attendance" element={load(<AttendancePage />)} />
+            <Route element={<RequireAuth roles={["admin", "student"]} />}>
+              <Route path="/fees" element={load(<FeesPage />)} />
+            </Route>
             <Route element={<RequireAuth roles={["admin", "faculty"]} />}>
               <Route path="/students" element={load(<StudentsPage />)} />
               <Route path="/students/:id" element={load(<StudentProfile />)} />
@@ -120,7 +126,7 @@ export default function AppRoutes() {
               <Route path="/faculty" element={load(<CatalogPage key="faculty" faculty />)} />
             </Route>
             <Route path="/forbidden" element={<WorkspaceNotice title="Access denied" message="Your role does not have access to this page." />} />
-            {destinations.filter(({ path }) => ["/attendance", "/fees", "/results", "/reports"].includes(path)).map((destination) => (
+            {destinations.filter(({ path }) => ["/results", "/reports"].includes(path)).map((destination) => (
               <Route key={destination.path} element={<RequireAuth roles={destination.roles} />}>
                 <Route
                   path={`${destination.path}/*`}

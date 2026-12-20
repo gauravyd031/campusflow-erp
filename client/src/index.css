@@ -163,6 +163,26 @@
   .login-error {
     color: rgb(var(--danger-ink));
   }
+
+  .tone-success {
+    background-color: rgb(var(--success-soft));
+    color: rgb(var(--success-ink));
+  }
+
+  .tone-warning {
+    background-color: rgb(var(--warning-soft));
+    color: rgb(var(--warning-ink));
+  }
+
+  .tone-danger {
+    background-color: rgb(var(--danger-soft));
+    color: rgb(var(--danger-ink));
+  }
+
+  .tone-info {
+    background-color: rgb(var(--info-soft));
+    color: rgb(var(--info-ink));
+  }
 }
 
 @keyframes login-mesh-shift {

@@ -76,7 +76,7 @@ function Summary({ items, currency }) {
           <div key={label}><dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{label}</dt><dd className="mt-1 font-heading text-xl font-extrabold tabular-nums">{cash(value, currency)}</dd></div>
         ))}
       </dl>
-      <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} aria-label="Percentage of fees paid" className="flex h-3 overflow-hidden rounded-full bg-warning-soft">
+      <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} aria-label="Percentage of fees paid" className="flex h-3 overflow-hidden rounded-full bg-[rgb(var(--warning-soft))]">
         <span className="bg-success" style={{ width: `${progress}%` }} />
       </div>
       <p className="mt-2 text-xs text-muted-foreground">{Math.round(progress)}% paid · {100 - Math.round(progress)}% outstanding</p>

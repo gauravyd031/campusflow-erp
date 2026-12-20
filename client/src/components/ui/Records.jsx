@@ -21,22 +21,22 @@ export function Field({ label, error, children }) {
 }
 
 const badgeTones = {
-  approved: "bg-success-soft text-success-ink",
-  present: "bg-success-soft text-success-ink",
-  paid: "bg-success-soft text-success-ink",
-  pass: "bg-success-soft text-success-ink",
-  pending: "bg-warning-soft text-warning-ink",
-  partial: "bg-warning-soft text-warning-ink",
-  late: "bg-warning-soft text-warning-ink",
-  rejected: "bg-danger-soft text-danger-ink",
-  absent: "bg-danger-soft text-danger-ink",
-  overdue: "bg-danger-soft text-danger-ink",
-  fail: "bg-danger-soft text-danger-ink"
+  approved: "tone-success",
+  present: "tone-success",
+  paid: "tone-success",
+  pass: "tone-success",
+  pending: "tone-warning",
+  partial: "tone-warning",
+  late: "tone-warning",
+  rejected: "tone-danger",
+  absent: "tone-danger",
+  overdue: "tone-danger",
+  fail: "tone-danger"
 };
 
 const gradeTones = Object.fromEntries([
   ...["O", "A+", "A"].map((grade) => [grade, badgeTones.approved]),
-  ...["B+", "B", "C", "P"].map((grade) => [grade, "bg-info-soft text-info-ink"]),
+  ...["B+", "B", "C", "P"].map((grade) => [grade, "tone-info"]),
   ["F", badgeTones.fail]
 ]);
 

@@ -21,10 +21,10 @@ const quickActions = {
 const dashboardTitle = { admin: "Campus overview", faculty: "Teaching workspace", student: "Student overview" };
 const dateLabel = new Intl.DateTimeFormat(undefined, { dateStyle: "full" });
 const metricTones = new Map([
-  [CalendarCheck, "bg-success-soft text-success-ink"],
-  [Wallet, "bg-warning-soft text-warning-ink"],
-  [ClipboardList, "bg-warning-soft text-warning-ink"],
-  [GraduationCap, "bg-info-soft text-info-ink"]
+  [CalendarCheck, "tone-success"],
+  [Wallet, "tone-warning"],
+  [ClipboardList, "tone-warning"],
+  [GraduationCap, "tone-info"]
 ]);
 
 function AnimatedValue({ value, format }) {
@@ -62,7 +62,7 @@ function MetricCard({ metric, index }) {
     >
       <Card className="h-full p-4 transition-shadow hover:shadow-raised motion-safe:transition-all motion-safe:hover:-translate-y-0.5 sm:p-5">
         <div className="flex items-center justify-between gap-2">
-          <span className={cn("grid size-10 shrink-0 place-items-center rounded-control", metricTones.get(Icon) ?? "bg-info-soft text-info-ink")}><Icon size={18} aria-hidden="true" /></span>
+          <span className={cn("grid size-10 shrink-0 place-items-center rounded-control", metricTones.get(Icon) ?? "tone-info")}><Icon size={18} aria-hidden="true" /></span>
           {metric.change != null && metric.change !== 0 && (
             <span
               title="Attendance difference between the two halves of the current period"

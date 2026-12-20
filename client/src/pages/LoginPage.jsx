@@ -70,7 +70,7 @@ function CampusPanel() {
         <h2 className="max-w-[13ch] text-5xl font-extrabold leading-[1.1] xl:text-6xl">
           A clearer view of campus life.
         </h2>
-        <p className="mt-5 max-w-sm text-base leading-relaxed text-campus-mist">
+        <p className="mt-5 max-w-sm text-base leading-relaxed text-[rgb(var(--campus-mist))]">
           Follow the student journey from first admission to final results.
         </p>
 
@@ -80,23 +80,23 @@ function CampusPanel() {
               className="grid size-[3.75rem] place-items-center rounded-full p-[5px]"
               style={{ background: "conic-gradient(rgb(var(--campus-sage)) 0% 92%, rgb(255 255 255 / 0.2) 92% 100%)" }}
             >
-              <span className="grid size-full place-items-center rounded-full bg-campus-navy text-sm font-bold tabular-nums">
+              <span className="grid size-full place-items-center rounded-full bg-[rgb(var(--campus-navy))] text-sm font-bold tabular-nums">
                 92%
               </span>
             </div>
             <div>
               <p className="text-sm font-semibold">Attendance</p>
-              <p className="mt-1 text-xs text-campus-mist">This semester</p>
+              <p className="mt-1 text-xs text-[rgb(var(--campus-mist))]">This semester</p>
             </div>
           </motion.div>
 
           <motion.div {...floating(-9, 0.7)} className="login-glass absolute right-1 top-24 flex items-center gap-3 p-4 xl:right-2">
-            <span className="grid size-9 place-items-center rounded-control bg-campus-gold/20 text-campus-gold">
+            <span className="grid size-9 place-items-center rounded-control bg-[rgb(var(--campus-gold)/0.20)] text-[rgb(var(--campus-gold))]">
               <Wallet size={17} />
             </span>
             <div>
               <p className="text-sm font-semibold">Fees received</p>
-              <p className="mt-1 flex items-center gap-1 text-xs text-campus-sage">
+              <p className="mt-1 flex items-center gap-1 text-xs text-[rgb(var(--campus-sage))]">
                 <Check size={13} />
                 Receipt ready
               </p>
@@ -104,11 +104,11 @@ function CampusPanel() {
           </motion.div>
 
           <motion.div {...floating(-6, 1.2)} className="login-glass absolute bottom-3 left-[16%] flex items-center gap-3 p-3">
-            <span className="grid size-9 place-items-center rounded-control bg-campus-sage/15 text-campus-mist">
+            <span className="grid size-9 place-items-center rounded-control bg-[rgb(var(--campus-sage)/0.15)] text-[rgb(var(--campus-mist))]">
               <BookOpenCheck size={17} />
             </span>
             <p className="text-sm font-semibold">Semester results</p>
-            <span className="rounded-full bg-campus-mist px-2.5 py-1 text-xs font-bold text-campus-navy">A+</span>
+            <span className="rounded-full bg-[rgb(var(--campus-mist))] px-2.5 py-1 text-xs font-bold text-[rgb(var(--campus-navy))]">A+</span>
           </motion.div>
         </div>
       </div>

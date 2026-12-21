@@ -90,3 +90,15 @@ Build the frontend with `npm --prefix client ci` and `npm --prefix client run bu
 | Faculty class cards lack scheduled meeting times. | The system stores teaching assignments and has no timetable model. |
 | Announcements reflect admissions and overdue fee notices. | A separate announcement editor and persistent notification inbox are outside the implemented release. |
 | Report generation is on demand and bounded. | CSV exports allow up to 10,000 rows and PDFs allow up to 500. Narrow the filters for larger datasets. |
+
+## Hosted preview on Render
+
+Use the repository’s `render.yaml` Blueprint with a dedicated MongoDB Atlas database. The service serves the compiled UI and API on the same HTTPS origin. Render generates two independent signing secrets. The database connection string is supplied directly in the Render dashboard as `MONGODB_URI` and stays out of Git.
+
+1. Create a dedicated Atlas database and database user with read/write privileges scoped to that database.
+2. Allowlist the Render service’s outbound CIDR ranges in Atlas. Check the Render service’s **Connect → Outbound** panel for the ranges. Allow your current IP temporarily if you need to run the bootstrap command locally.
+3. Import the repository as a Blueprint in Render and provide the connection string including the database name. The default compute plan is Free.
+4. Verify `/api/v1/health` returns a ready database, then open `/login` on the assigned Render domain.
+5. Run the first-administrator command above against the hosted database with production settings and the assigned HTTPS origin. Use the administrator’s unique password and remove any temporary Atlas access list entry.
+
+The free service is intended for a public demonstration with fictional or empty data and can sleep when idle. Development seeding remains disabled in the hosted environment. For a custom domain, set `CLIENT_ORIGINS` to the allowed HTTPS origins.

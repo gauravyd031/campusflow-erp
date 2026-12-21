@@ -90,9 +90,9 @@ const environmentSchema = z
 
     CLIENT_ORIGINS: originSchema,
 
-    JWT_ACCESS_SECRET: z.string().min(64),
+    JWT_ACCESS_SECRET: z.string().min(43),
 
-    JWT_REFRESH_SECRET: z.string().min(64),
+    JWT_REFRESH_SECRET: z.string().min(43),
 
     JWT_ACCESS_EXPIRES_IN: durationSchema.default("15m"),
 
@@ -213,7 +213,10 @@ const environmentSchema = z
     }
   });
 
-const result = environmentSchema.safeParse(process.env);
+const result = environmentSchema.safeParse({
+  ...process.env,
+  CLIENT_ORIGINS: process.env.CLIENT_ORIGINS || process.env.RENDER_EXTERNAL_URL
+});
 
 if (!result.success) {
   const errors = result.error.issues.map(

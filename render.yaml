@@ -1,0 +1,38 @@
+services:
+  - type: web
+    runtime: node
+    name: campusflow-erp
+    plan: free
+    region: singapore
+    buildCommand: npm --prefix client ci --include=dev && npm --prefix client run build && npm --prefix server ci --omit=dev
+    startCommand: npm --prefix server run db:indexes && npm --prefix server start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.24.0"
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SEED_ENABLED
+        value: "false"
+      - key: VITE_API_URL
+        value: /api/v1
+      - key: INSTITUTE_NAME
+        value: CampusFlow Demo Institute
+      - key: INSTITUTE_ADDRESS
+        value: CampusFlow Demonstration Campus
+      - key: INSTITUTE_EMAIL
+        value: registrar@campusflow.test
+      - key: INSTITUTE_PHONE
+        value: "+91 80000 10001"
